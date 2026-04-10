@@ -16,10 +16,15 @@ import {
   X,
 } from "lucide-react";
 import pattern from "./assets/pattern.png";
-import bg from "./assets/bg.jpg";
+import bg_2 from "./assets/bg.jpg";
 import logo from "./assets/m_logo.png";
 import food from "./assets/food.jpg";
 import drinks from "./assets/drink.jpg";
+import local_1 from "./assets/local_1.jpg";
+import local_2 from "./assets/local_2.webp";
+import local_3 from "./assets/local_3.jpg";
+import local_4 from "./assets/local_4.jpg";
+import divider from "./assets/Divider.svg";
 
 /* ─── Google Fonts ─────────────────────────────────── */
 const fontLink = document.createElement("link");
@@ -148,6 +153,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const isMobile = useIsMobile();
+  const prevIsMobile = useRef(isMobile);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 60);
@@ -155,9 +161,11 @@ function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  // Close menu on resize to desktop
   useEffect(() => {
-    if (!isMobile) setMenuOpen(false);
+    if (prevIsMobile.current && !isMobile) {
+      setMenuOpen(false);
+    }
+    prevIsMobile.current = isMobile;
   }, [isMobile]);
 
   return (
@@ -319,159 +327,156 @@ function Navbar() {
 }
 
 /* ─── Hero ──────────────────────────────────────────── */
+
 function Hero() {
   const isMobile = useIsMobile();
 
   return (
-    <section
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-        background: T.black,
-      }}
-    >
-      <div
+    <>
+      {/* HERO */}
+      <section
         style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: `url(${bg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          opacity: 0.22,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: `url(${pattern})`,
-          backgroundRepeat: "repeat",
-          backgroundSize: "800px",
-          opacity: 0.08,
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `linear-gradient(to bottom, ${T.black}95 0%, ${T.dark}60 50%, ${T.black}ee 100%)`,
-        }}
-      />
-
-      <div
-        style={{
+          minHeight: "100vh",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center",
+          textAlign: "center",
           position: "relative",
-          zIndex: 2,
-          padding: isMobile ? "2rem 1.5rem" : "2rem",
+          overflow: "hidden",
+          background: T.black,
         }}
       >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+        <div
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: ".8rem",
-            marginBottom: "2.5rem",
-            padding: ".5rem 1.8rem",
-            border: `1px solid ${T.gold}45`,
-            borderRadius: 2,
-          }}
-        >
-          <div style={{ width: 28, height: 1, background: `${T.gold}70` }} />
-          <span
-            style={{
-              fontFamily: T.condensed,
-              fontSize: isMobile ? ".6rem" : ".68rem",
-              letterSpacing: ".22em",
-              textTransform: "uppercase",
-              color: T.goldLt,
-              fontWeight: 600,
-            }}
-          >
-            Bar &amp; Eventos — Abaetetuba, Pará
-          </span>
-          <div style={{ width: 28, height: 1, background: `${T.gold}70` }} />
-        </motion.div>
-
-        {/* Hero title — text instead of logo */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-          style={{ marginBottom: "1rem" }}
-        >
-          <div
-            style={{
-              fontFamily: T.display,
-              fontSize: isMobile
-                ? "clamp(4.5rem, 22vw, 7rem)"
-                : "clamp(6rem, 14vw, 11rem)",
-              fontWeight: 400,
-              color: T.white,
-              lineHeight: 0.88,
-              letterSpacing: ".06em",
-            }}
-          >
-            MALOCA
-          </div>
-          <div
-            style={{
-              fontFamily: T.display,
-              fontSize: isMobile
-                ? "clamp(1.6rem, 8vw, 2.8rem)"
-                : "clamp(2.2rem, 5vw, 4rem)",
-              fontWeight: 400,
-              color: T.greenLight,
-              lineHeight: 1.1,
-              letterSpacing: ".25em",
-              marginTop: isMobile ? "0.3rem" : "0.5rem",
-            }}
-          >
-            BELA VISTA
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          style={{
-            width: "100%",
-            maxWidth: 480,
-            height: 1,
-            margin: "0 auto 1.2rem",
-            background: `linear-gradient(to right, transparent, ${T.gold}70, transparent)`,
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url(${bg_2})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            opacity: 0.22,
           }}
         />
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
+        <div
           style={{
-            fontFamily: T.condensed,
-            fontSize: isMobile
-              ? "clamp(.8rem, 3vw, 1rem)"
-              : "clamp(1rem, 2.5vw, 1.4rem)",
-            fontWeight: 300,
-            color: `${T.white}80`,
-            letterSpacing: ".35em",
-            textTransform: "uppercase",
+            position: "absolute",
+            inset: 0,
+            backgroundImage: `url(${pattern})`,
+            backgroundRepeat: "repeat",
+            backgroundSize: "800px",
+            opacity: 0.08,
+            pointerEvents: "none",
+          }}
+        />
+
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(to bottom, ${T.black}95 0%, ${T.dark}60 50%, ${T.black}ee 100%)`,
+          }}
+        />
+
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            padding: isMobile ? "2rem 1.5rem" : "2rem",
           }}
         >
-          Bar &amp; Espaço de Eventos
-        </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: ".8rem",
+              marginBottom: "2.5rem",
+              padding: ".5rem 1.8rem",
+              border: `1px solid ${T.gold}45`,
+            }}
+          >
+            <div style={{ width: 28, height: 1, background: `${T.gold}70` }} />
+            <span
+              style={{
+                fontFamily: T.condensed,
+                fontSize: isMobile ? ".6rem" : ".68rem",
+                letterSpacing: ".22em",
+                textTransform: "uppercase",
+                color: T.goldLt,
+              }}
+            >
+              Bar &amp; Eventos — Abaetetuba, Pará
+            </span>
+            <div style={{ width: 28, height: 1, background: `${T.gold}70` }} />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+          >
+            <div
+              style={{
+                fontFamily: T.display,
+                fontSize: isMobile
+                  ? "clamp(4.5rem, 22vw, 7rem)"
+                  : "clamp(6rem, 14vw, 11rem)",
+                color: T.white,
+              }}
+            >
+              MALOCA
+            </div>
+            <div
+              style={{
+                fontFamily: T.display,
+                fontSize: isMobile
+                  ? "clamp(1.6rem, 8vw, 2.8rem)"
+                  : "clamp(2.2rem, 5vw, 4rem)",
+                color: T.greenLight,
+                letterSpacing: ".25em",
+              }}
+            >
+              BELA VISTA
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WHITE SECTION WITH DARK SVG SHAPE */}
+      <div
+        style={{
+          width: "100%",
+          height: "20px",
+          background: T.white,
+          position: "relative",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+
+            background: T.black,
+
+            WebkitMaskImage: `url(${divider})`,
+            WebkitMaskRepeat: "repeat-x",
+            WebkitMaskSize: "auto 100%",
+            WebkitMaskPosition: "top center",
+
+            maskImage: `url(${divider})`,
+            maskRepeat: "repeat-x",
+            maskSize: "auto 100%",
+            maskPosition: "top center",
+          }}
+        />
       </div>
-    </section>
+    </>
   );
 }
 
@@ -498,6 +503,7 @@ function About() {
           alignItems: "center",
         }}
       >
+        {/* Desktop image collage */}
         {!isTablet && (
           <Reveal>
             <div style={{ position: "relative", height: 520 }}>
@@ -520,12 +526,10 @@ function About() {
                   width: "72%",
                   height: "75%",
                   borderRadius: 4,
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80')",
+                  backgroundImage: `url(${food})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   border: `2px solid ${T.offWhite}`,
-                  boxShadow: "0 12px 40px rgba(0,0,0,.15)",
                 }}
               />
               <div
@@ -537,58 +541,42 @@ function About() {
                   height: "50%",
                   borderRadius: 4,
                   border: `4px solid ${T.white}`,
-                  backgroundImage:
-                    "url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80')",
+                  backgroundImage: `url(${drinks})`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
-                  boxShadow: "0 8px 30px rgba(0,0,0,.12)",
                 }}
               />
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "52%",
-                  left: "68%",
-                  width: 52,
-                  height: 52,
-                  borderRadius: "50%",
-                  background: T.greenDark,
-                  border: `3px solid ${T.white}`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  zIndex: 2,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: T.display,
-                    fontSize: "1.1rem",
-                    color: T.goldLt,
-                  }}
-                >
-                  ★
-                </span>
-              </div>
             </div>
           </Reveal>
         )}
 
-        {/* On tablet/mobile — show image inline at top */}
+        {/* Tablet/mobile: two stacked images */}
         {isTablet && (
           <Reveal>
-            <div
-              style={{
-                width: "100%",
-                height: isMobile ? 240 : 340,
-                borderRadius: 6,
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                boxShadow: "0 12px 40px rgba(0,0,0,.12)",
-              }}
-            />
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div
+                style={{
+                  width: "100%",
+                  height: isMobile ? 200 : 280,
+                  borderRadius: 6,
+                  backgroundImage: `url(${food})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  boxShadow: "0 12px 40px rgba(0,0,0,.12)",
+                }}
+              />
+              <div
+                style={{
+                  width: "100%",
+                  height: isMobile ? 160 : 200,
+                  borderRadius: 6,
+                  backgroundImage: `url(${drinks})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  boxShadow: "0 8px 30px rgba(0,0,0,.1)",
+                }}
+              />
+            </div>
           </Reveal>
         )}
 
@@ -669,7 +657,7 @@ function About() {
               }}
             >
               Aniversários, confraternizações, reuniões empresariais ou
-              simplesmente um fim de tarde com os amigos — aqui, cada momento se
+              simplesmente um fim de tarde com os amigos. Aqui, cada momento se
               torna uma experiência única.
             </p>
           </Reveal>
@@ -840,7 +828,7 @@ function Eventos() {
               style={{
                 fontFamily: T.body,
                 fontSize: ".9rem",
-                color: `${T.white}55`,
+                color: `${T.white}80`,
                 maxWidth: 440,
                 margin: "1.4rem auto 0",
                 lineHeight: 1.8,
@@ -877,22 +865,6 @@ function Eventos() {
                   height: "100%",
                 }}
               >
-                <span
-                  style={{
-                    position: "absolute",
-                    top: ".5rem",
-                    right: "1rem",
-                    fontFamily: T.display,
-                    fontSize: "4.5rem",
-                    color: `${T.greenDark}40`,
-                    lineHeight: 1,
-                    pointerEvents: "none",
-                    userSelect: "none",
-                  }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
                 <div
                   style={{
                     width: 48,
@@ -933,7 +905,7 @@ function Eventos() {
                   style={{
                     fontFamily: T.body,
                     fontSize: ".85rem",
-                    color: `${T.white}55`,
+                    color: `${T.white}80`,
                     lineHeight: 1.85,
                     fontWeight: 300,
                   }}
@@ -950,22 +922,13 @@ function Eventos() {
 }
 
 /* ─── Gallery ───────────────────────────────────────── */
+// Usando imagens locais do espaço
 const GALLERY: { src: string }[] = [
-  {
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&q=80",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900&q=80",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80",
-  },
+  { src: local_1 },
+  { src: local_2 },
+  { src: local_3 },
+  { src: local_4 },
+  { src: food },
 ];
 
 function Gallery() {
@@ -1106,7 +1069,7 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <Clock size={16} strokeWidth={1.5} />,
     label: "Horário de Funcionamento",
-    detail: "Terça a Domingo: 17h às 00h\nSegunda-feira: Fechado",
+    detail: "Quinta a Domingo: 16h às 00h\nSegunda a Quarta: Fechado",
   },
   {
     icon: <Phone size={16} strokeWidth={1.5} />,
@@ -1121,7 +1084,8 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <MapPin size={16} strokeWidth={1.5} />,
     label: "Localização",
-    detail: "Abaetetuba, Pará — Brasil\nÀs margens do Rio",
+    detail:
+      "Abaetetuba, Pará — Brasil\nR.Nomindo de Carvalho, 16802 , Algodoal, Anexo ao Porto Bela Vista",
   },
 ];
 
@@ -1194,7 +1158,7 @@ function Info() {
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
-                      color: T.greenLight,
+                      color: T.white,
                     }}
                   >
                     {item.icon}
@@ -1301,164 +1265,200 @@ function Footer() {
   const isTablet = useIsTablet();
 
   return (
-    <footer
-      style={{
-        background: T.black,
-        padding: isMobile ? "3rem 1.5rem 2rem" : "4rem 3rem 2rem",
-        borderTop: `1px solid ${T.greenDark}50`,
-      }}
-    >
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+    <>
+      {/* TOP SVG TRANSITION */}
+      <div
+        style={{
+          width: "100%",
+          height: "20px",
+          background: T.white,
+          position: "relative",
+        }}
+      >
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: isMobile
-              ? "1fr"
-              : isTablet
-                ? "1fr 1fr"
-                : "2fr 1fr 1fr 1fr",
-            gap: isMobile ? "2.5rem" : "4rem",
-            marginBottom: "3rem",
-            paddingBottom: "3rem",
-            borderBottom: `1px solid ${T.white}08`,
-          }}
-        >
-          <div>
-            <img
-              src={logo}
-              alt="Maloca Bela Vista"
-              style={{
-                height: 100,
-                width: 100,
-                objectFit: "contain",
-                marginBottom: "1rem",
-              }}
-            />
-            <p
-              style={{
-                fontFamily: T.body,
-                fontSize: ".82rem",
-                lineHeight: 1.8,
-                color: `${T.white}35`,
-                maxWidth: 220,
-                fontWeight: 300,
-              }}
-            >
-              Bar e espaço de eventos à beira do rio, em Abaetetuba, Pará. Um
-              lugar com alma amazônica para seus momentos especiais.
-            </p>
-          </div>
+            position: "absolute",
+            bottom: 0, // 👈 gruda no topo do footer
+            left: 0,
+            width: "100%",
+            height: "100%",
 
-          {FOOTER_COLS.map((col) => (
-            <div key={col.title}>
-              <h4
-                style={{
-                  fontFamily: T.condensed,
-                  fontSize: ".72rem",
-                  letterSpacing: ".22em",
-                  textTransform: "uppercase",
-                  color: T.greenLight,
-                  marginBottom: "1.2rem",
-                  fontWeight: 700,
-                }}
-              >
-                {col.title}
-              </h4>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                {col.links.map((l) => (
-                  <li key={l} style={{ marginBottom: ".7rem" }}>
-                    <a
-                      href="#"
-                      style={{
-                        fontFamily: T.body,
-                        fontSize: ".82rem",
-                        color: `${T.white}38`,
-                        textDecoration: "none",
-                        fontWeight: 300,
-                      }}
-                    >
-                      {l}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+            background: T.black,
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "1rem",
-            flexWrap: "wrap",
+            WebkitMaskImage: `url(${divider})`,
+            WebkitMaskRepeat: "repeat-x",
+            WebkitMaskSize: "auto 100%",
+            WebkitMaskPosition: "bottom center",
+
+            maskImage: `url(${divider})`,
+            maskRepeat: "repeat-x",
+            maskSize: "auto 100%",
+            maskPosition: "bottom center",
+
+            transform: "scaleY(-1)", // 👈 FLIP vertical
           }}
-        >
-          <p
+        />
+      </div>
+
+      {/* FOOTER */}
+      <footer
+        style={{
+          background: T.black,
+          padding: isMobile ? "3rem 1.5rem 2rem" : "4rem 3rem 2rem",
+        }}
+      >
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div
             style={{
-              fontFamily: T.body,
-              fontSize: ".75rem",
-              color: `${T.white}28`,
-              fontWeight: 300,
+              display: "grid",
+              gridTemplateColumns: isMobile
+                ? "1fr"
+                : isTablet
+                  ? "1fr 1fr"
+                  : "2fr 1fr 1fr 1fr",
+              gap: isMobile ? "2.5rem" : "4rem",
+              marginBottom: "3rem",
+              paddingBottom: "3rem",
+              borderBottom: `1px solid ${T.white}08`,
             }}
           >
-            © 2026 Maloca Bela Vista · Abaetetuba, Pará
-          </p>
+            <div>
+              <img
+                src={logo}
+                alt="Maloca Bela Vista"
+                style={{
+                  height: 100,
+                  width: 100,
+                  objectFit: "contain",
+                  marginBottom: "1rem",
+                }}
+              />
+              <p
+                style={{
+                  fontFamily: T.body,
+                  fontSize: ".82rem",
+                  lineHeight: 1.8,
+                  color: `${T.white}35`,
+                  maxWidth: 220,
+                  fontWeight: 300,
+                }}
+              >
+                Bar e espaço de eventos à beira do rio, em Abaetetuba, Pará. Um
+                lugar com alma amazônica para seus momentos especiais.
+              </p>
+            </div>
+
+            {FOOTER_COLS.map((col) => (
+              <div key={col.title}>
+                <h4
+                  style={{
+                    fontFamily: T.condensed,
+                    fontSize: ".72rem",
+                    letterSpacing: ".22em",
+                    textTransform: "uppercase",
+                    color: T.greenLight,
+                    marginBottom: "1.2rem",
+                    fontWeight: 700,
+                  }}
+                >
+                  {col.title}
+                </h4>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                  {col.links.map((l) => (
+                    <li key={l} style={{ marginBottom: ".7rem" }}>
+                      <a
+                        href="#"
+                        style={{
+                          fontFamily: T.body,
+                          fontSize: ".82rem",
+                          color: `${T.white}38`,
+                          textDecoration: "none",
+                          fontWeight: 300,
+                        }}
+                      >
+                        {l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
           <div
             style={{
               display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
               gap: "1rem",
-              justifyContent: "center",
-              flex: 1,
+              flexWrap: "wrap",
             }}
           >
-            {[<Instagram size={14} />, <Facebook size={14} />].map(
-              (icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 4,
-                    border: `1px solid ${T.greenDark}70`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: T.greenLight,
-                    textDecoration: "none",
-                  }}
-                >
-                  {icon}
-                </a>
-              ),
-            )}
-          </div>
-
-          <p
-            style={{
-              fontFamily: T.body,
-              fontSize: ".75rem",
-              color: `${T.white}28`,
-              fontWeight: 300,
-              textAlign: "right",
-            }}
-          >
-            Desenvolvido por{" "}
-            <a
-              href="https://next-frontend-portifolio.vercel.app/"
-              target="_blank"
-              rel="noreferrer"
-              style={{ textDecoration: "underline" }}
+            <p
+              style={{
+                fontFamily: T.body,
+                fontSize: ".75rem",
+                color: `${T.white}28`,
+                fontWeight: 300,
+              }}
             >
-              Lucas Figueiredo
-            </a>
-          </p>
+              © 2026 Maloca Bela Vista · Abaetetuba, Pará
+            </p>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "1rem",
+                justifyContent: "center",
+                flex: 1,
+              }}
+            >
+              {[<Instagram size={14} />, <Facebook size={14} />].map(
+                (icon, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 4,
+                      border: `1px solid ${T.greenDark}70`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: T.greenLight,
+                      textDecoration: "none",
+                    }}
+                  >
+                    {icon}
+                  </a>
+                ),
+              )}
+            </div>
+
+            <p
+              style={{
+                fontFamily: T.body,
+                fontSize: ".75rem",
+                color: `${T.white}28`,
+                fontWeight: 300,
+                textAlign: "right",
+              }}
+            >
+              Desenvolvido por{" "}
+              <a
+                href="https://next-frontend-portifolio.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: "underline" }}
+              >
+                Lucas Figueiredo
+              </a>
+            </p>
+          </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }
 
