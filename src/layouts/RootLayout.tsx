@@ -1,65 +1,19 @@
-import { Outlet, NavLink } from "react-router-dom";
-import Footer from "../components/Footer";
+import { Outlet } from "react-router-dom";
 
 export default function RootLayout() {
-  const baseClass = "hover:text-white transition-colors relative";
-
-  const activeClass =
-    "after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-full after:h-[2px] after:bg-white";
-
   return (
     <div>
       <main className="relative">
         {/* Navbar */}
-        <nav className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-12 py-5">
-          <NavLink
-            to="/"
-            className="text-white text-2xl tracking-wide"
-            style={{ fontFamily: "'Playfair Display',serif", fontWeight: 400 }}
-          >
-            Makeup
-          </NavLink>
-
-          <div className="hidden md:flex gap-7 text-xs font-medium tracking-widest uppercase text-white/90">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                `${baseClass} ${isActive ? activeClass : ""}`
-              }
-            >
-              Home
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                `${baseClass} ${isActive ? activeClass : ""}`
-              }
-            >
-              Sobre nós
-            </NavLink>
-
-            <NavLink
-              to="/blog"
-              className={({ isActive }) =>
-                `${baseClass} ${isActive ? activeClass : ""}`
-              }
-            >
-              Blog
-            </NavLink>
-          </div>
-        </nav>
 
         <Outlet />
       </main>
-
-      <Footer />
 
       <a
         href="https://wa.me/SEU_NUMERO_AQUI"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#1ebe5d] hover:scale-110 transition-all duration-300"
+        className="fixed bottom-24 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#1ebe5d] hover:scale-110 transition-all duration-300"
         aria-label="Fale conosco no WhatsApp"
       >
         <svg fill="none" viewBox="0 0 360 362">
