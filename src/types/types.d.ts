@@ -1,8 +1,17 @@
-export interface Post {
-  slug: string;
+export interface FooterCol {
   title: string;
-  date: string;
-  image?: { asset: { _ref: string } };
-  excerpt: string;
-  body: any[];
+  links: string[];
+}
+
+export interface InfoItem {
+  icon: React.ReactNode;
+  label: string;
+  detail: string;
+}
+
+interface Testimonial {
+  name: string;
+  text: string;
+  initials: string;
+  stars: number;
 }

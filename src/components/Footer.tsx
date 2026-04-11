@@ -1,95 +1,172 @@
-import { motion } from "motion/react";
+import { Facebook, Instagram } from "lucide-react";
+import { T } from "../lib/consts";
+import divider from "../assets/Divider.svg";
+import logo from "../assets/m_logo.png";
+import type { FooterCol } from "../types/types";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
+/* ─── Footer ────────────────────────────────────────── */
+const FOOTER_COLS: FooterCol[] = [
+  {
+    title: "Navegação",
+    links: ["Sobre", "Galeria", "Depoimentos", "Eventos", "Contato"],
+  },
+  {
+    title: "Serviços",
+    links: [
+      "Aniversários",
+      "Confraternizações",
+      "Eventos Corporativos",
+      "Shows & Festas",
+    ],
+  },
+  { title: "Contato", links: ["WhatsApp", "Instagram", "Facebook", "E-mail"] },
+];
 
-const viewport = { once: true, amount: 0.3 };
-
-export default function Footer() {
-  const links = [
-    { id: "Sobre", name: "Sobre", link: "/about" },
-    { id: "Blog", name: "Blog", link: "/blog" },
-    { id: "Lojas", name: "Lojas", link: "/#shops" },
-  ];
-
+export function Footer() {
   return (
-    <div>
-      <footer className="grid grid-cols-1 md:grid-cols-2 gap-12 px-12 pt-16 pb-10 bg-coal text-white">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-        >
-          <p className="font-display font-semibold leading-none mb-4 text-brand text-[52px]">
-            M
-          </p>
-          <p className="font-display italic text-sm leading-relaxed opacity-70">
-            Natural na Essência,
-            <br />
-            Científico na Fórmula,
-            <br />
-            Perfeito para Você.
-          </p>
-        </motion.div>
+    <>
+      <div className="w-full h-5 relative" style={{ background: T.white }}>
+        <div
+          className="absolute bottom-0 left-0 w-full h-full"
+          style={{
+            background: T.black,
+            WebkitMaskImage: `url(${divider})`,
+            WebkitMaskRepeat: "repeat-x",
+            WebkitMaskSize: "auto 100%",
+            WebkitMaskPosition: "bottom center",
+            maskImage: `url(${divider})`,
+            maskRepeat: "repeat-x",
+            maskSize: "auto 100%",
+            maskPosition: "bottom center",
+            transform: "scaleY(-1)",
+          }}
+        />
+      </div>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
-        >
-          <h4 className="text-xs font-medium tracking-widest uppercase mb-4 opacity-50">
-            Venha conversar!
-          </h4>
-          <ul className="flex flex-col gap-2.5">
-            {links.map((item, i) => (
-              <motion.li
-                key={item.id}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.2 + i * 0.08,
-                  ease: "easeOut",
+      <footer
+        className="px-6 py-12 md:px-12 md:py-16 pb-8"
+        style={{ background: T.black }}
+      >
+        <div className="max-w-6xl mx-auto">
+          {/* GRID */}
+          <div
+            className="
+              mb-12 pb-12 border-b
+              grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4
+              gap-10 md:gap-16
+            "
+            style={{ borderColor: `${T.white}08` }}
+          >
+            {/* LOGO + TEXT */}
+            <div className="lg:col-span-1">
+              <img
+                src={logo}
+                alt="Maloca Bela Vista"
+                className="object-contain mb-4"
+                style={{ height: 100, width: 100 }}
+              />
+              <p
+                className="font-light max-w-[220px]"
+                style={{
+                  fontFamily: T.body,
+                  fontSize: ".82rem",
+                  lineHeight: 1.8,
+                  color: `${T.white}35`,
                 }}
               >
-                <a
-                  href={item.link}
-                  className="text-sm text-white/70 hover:text-white transition-colors no-underline"
-                >
-                  {item.name}
-                </a>
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-      </footer>
+                Bar e espaço de eventos à beira do rio, em Abaetetuba, Pará. Um
+                lugar com alma amazônica para seus momentos especiais.
+              </p>
+            </div>
 
-      <motion.div
-        className="text-center py-4 px-12 bg-coal border-t border-white/[0.08]"
-        initial={{ opacity: 1 }}
-        whileInView={{ opacity: 1 }}
-        viewport={viewport}
-        transition={{ duration: 0.6, delay: 0.3 }}
-      >
-        <p className="text-xs tracking-wide text-white/30">
-          © {new Date().getFullYear()} Makeup. Todos os direitos reservados. ·
-          Política de Privacidade · Desenvolvido por{" "}
-          <a
-            href="https://next-frontend-portifolio.vercel.app/"
-            className="underline"
-          >
-            Lucas Figueiredo
-          </a>
-        </p>
-      </motion.div>
-    </div>
+            {/* COLS */}
+            {FOOTER_COLS.map((col) => (
+              <div key={col.title}>
+                <h4
+                  className="uppercase font-bold mb-5"
+                  style={{
+                    fontFamily: T.condensed,
+                    fontSize: ".72rem",
+                    letterSpacing: ".22em",
+                    color: T.greenLight,
+                  }}
+                >
+                  {col.title}
+                </h4>
+
+                <ul className="list-none p-0 m-0">
+                  {col.links.map((l) => (
+                    <li key={l} className="mb-3">
+                      <a
+                        href="#"
+                        className="no-underline font-light"
+                        style={{
+                          fontFamily: T.body,
+                          fontSize: ".82rem",
+                          color: `${T.white}38`,
+                        }}
+                      >
+                        {l}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* BOTTOM */}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p
+              className="font-light"
+              style={{
+                fontFamily: T.body,
+                fontSize: ".75rem",
+                color: `${T.white}28`,
+              }}
+            >
+              © 2026 Maloca Bela Vista · Abaetetuba, Pará
+            </p>
+
+            <div className="flex gap-4 justify-center flex-1">
+              {[<Instagram size={14} />, <Facebook size={14} />].map(
+                (icon, i) => (
+                  <a
+                    key={i}
+                    href="#"
+                    className="flex items-center justify-center w-9 h-9 rounded transition-colors duration-200"
+                    style={{
+                      border: `1px solid ${T.greenDark}70`,
+                      color: T.greenLight,
+                    }}
+                  >
+                    {icon}
+                  </a>
+                ),
+              )}
+            </div>
+
+            <p
+              className="font-light text-right"
+              style={{
+                fontFamily: T.body,
+                fontSize: ".75rem",
+                color: `${T.white}28`,
+              }}
+            >
+              Desenvolvido por{" "}
+              <a
+                href="https://next-frontend-portifolio.vercel.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                Lucas Figueiredo
+              </a>
+            </p>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
