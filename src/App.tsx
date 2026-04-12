@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 
 import divider from "./assets/Divider.svg";
-import { T } from "./lib/consts";
 import { Footer } from "./components/Footer";
 import { Info } from "./components/Info";
 import { Hero } from "./components/Hero";
@@ -51,22 +50,20 @@ export function EtiquetaLabel({
 }) {
   return (
     <div className="inline-flex items-center gap-3 mb-5">
-      <div style={{ width: 24, height: 1, background: T.gold, opacity: 0.7 }} />
+      <div className={`h-px w-6 opacity-70 ${dark ? "bg-gold" : "bg-gold"}`} />
       <span
-        className="text-xs font-semibold tracking-widest uppercase"
-        style={{
-          fontFamily: T.condensed,
-          color: dark ? T.gold : T.goldLt,
-          letterSpacing: ".28em",
-        }}
+        className={`font-condensed text-xs font-semibold uppercase tracking-[.28em] ${
+          dark ? "text-gold" : "text-gold-lt"
+        }`}
       >
         {children}
       </span>
-      <div style={{ width: 24, height: 1, background: T.gold, opacity: 0.7 }} />
+      <div className={`h-px w-6 opacity-70 ${dark ? "bg-gold" : "bg-gold"}`} />
     </div>
   );
 }
 
+/* ─── DividerEdge ───────────────────────────────────── */
 export function DividerEdge({
   topColor,
   botColor,
@@ -104,14 +101,7 @@ export function DividerEdge({
 /* ─── App ───────────────────────────────────────────── */
 export default function App() {
   return (
-    <div
-      className="overflow-x-hidden"
-      style={{
-        fontFamily: T.body,
-        background: T.black,
-        color: T.white,
-      }}
-    >
+    <div className="font-body bg-black text-white overflow-x-hidden">
       <Navbar />
       <Hero />
       <About />

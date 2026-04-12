@@ -1,13 +1,12 @@
 import { DividerEdge, EtiquetaLabel, Reveal } from "../App";
-import { T } from "../lib/consts";
 import local_1 from "../assets/local_1.jpg";
 import local_2 from "../assets/local_2.webp";
 import local_3 from "../assets/local_3.jpg";
 import local_4 from "../assets/local_4.jpg";
 import food from "../assets/food.jpg";
+import { Waves, Trees, PartyPopper } from "lucide-react";
 import { motion } from "motion/react";
 
-/* ─── Gallery ───────────────────────────────────────── */
 const GALLERY = [
   { src: local_1 },
   { src: local_2 },
@@ -16,26 +15,40 @@ const GALLERY = [
   { src: food },
 ];
 
-/* Cell */
+const DESTAQUES = [
+  {
+    icon: <Waves size={15} strokeWidth={1.5} />,
+    text: "Vista privilegiada para o rio",
+  },
+  {
+    icon: <Trees size={15} strokeWidth={1.5} />,
+    text: "Ambiente aberto e arejado",
+  },
+  {
+    icon: <PartyPopper size={15} strokeWidth={1.5} />,
+    text: "Estrutura completa para eventos",
+  },
+];
+
 function GalleryCell({ src }: { src: string }) {
   return (
     <motion.div
-      whileHover={{ opacity: 0.88 }}
+      whileHover={{ opacity: 0.9 }}
       transition={{ duration: 0.3 }}
       className="relative overflow-hidden w-full h-full"
     >
       <motion.img
         src={src}
         alt=""
-        whileHover={{ scale: 1.04 }}
+        whileHover={{ scale: 1.05 }}
         transition={{ duration: 0.5 }}
         className="w-full h-full object-cover block"
       />
-
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: `linear-gradient(135deg, ${T.greenDark}35, transparent)`,
+          background:
+            "linear-gradient(160deg, color-mix(in srgb, var(--color-green-dark) 30%, transparent), transparent 60%)",
         }}
       />
     </motion.div>
@@ -45,64 +58,104 @@ function GalleryCell({ src }: { src: string }) {
 export function Gallery() {
   return (
     <>
-      <DividerEdge topColor={T.white} botColor={T.black} />
+      <DividerEdge
+        topColor="var(--color-white)"
+        botColor="var(--color-black)"
+      />
 
-      <section id="galeria" style={{ background: T.black }}>
-        {/* HEADER */}
-        <div className="text-center px-6 pt-16 pb-8 md:px-12 md:pt-24 md:pb-16">
-          <Reveal>
-            <EtiquetaLabel>Galeria</EtiquetaLabel>
-          </Reveal>
+      <section id="galeria" className="bg-black px-6 py-20 md:px-12 md:py-32">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-start">
+            {/* ── LEFT: text ── */}
+            <div className="lg:sticky lg:top-28">
+              <Reveal>
+                <EtiquetaLabel>Galeria</EtiquetaLabel>
+              </Reveal>
 
-          <Reveal delay={0.08}>
-            <h2
-              className="font-normal leading-none tracking-wider text-[clamp(2.5rem,10vw,4rem)] md:text-[clamp(2.8rem,6vw,5.5rem)]"
-              style={{
-                fontFamily: T.display,
-                color: T.white,
-                letterSpacing: ".06em",
-              }}
-            >
-              NOSSO <span style={{ color: T.greenLight }}>ESPAÇO</span>
-            </h2>
-          </Reveal>
-        </div>
+              <Reveal delay={0.08}>
+                <h2
+                  className="font-display font-normal text-white leading-none tracking-[.06em] mb-6
+                             text-[clamp(2.8rem,10vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)]"
+                >
+                  NOSSO
+                  <br />
+                  <span className="text-green-light">ESPAÇO</span>
+                </h2>
+              </Reveal>
 
-        {/* ── MOBILE ── */}
-        <div className="flex flex-col gap-1 md:hidden">
-          {GALLERY.map((g, i) => (
-            <div key={i} className="aspect-[16/9]">
-              <GalleryCell src={g.src} />
+              <Reveal delay={0.13}>
+                <div className="flex items-center gap-4 mb-8">
+                  <div
+                    className="bg-green-dark"
+                    style={{ width: 40, height: 1 }}
+                  />
+                  <div
+                    className="rounded-full bg-gold"
+                    style={{ width: 7, height: 7 }}
+                  />
+                  <div
+                    className="flex-1"
+                    style={{
+                      height: 1,
+                      background:
+                        "color-mix(in srgb, var(--color-green-dark) 30%, transparent)",
+                    }}
+                  />
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.18}>
+                <p className="font-body font-light text-gray-300 text-[.95rem] leading-[1.9] mb-8">
+                  Aniversários, confraternizações, reuniões empresariais ou
+                  simplesmente um fim de tarde com os amigos — aqui, cada
+                  momento se torna uma experiência única.
+                </p>
+              </Reveal>
+
+              {/* destaques */}
+              <div className="flex flex-col gap-3">
+                {DESTAQUES.map((d, i) => (
+                  <Reveal key={i} delay={0.28 + i * 0.08}>
+                    <div
+                      className="flex items-start gap-4 px-5 py-4 rounded-sm"
+                      style={{
+                        background:
+                          "color-mix(in srgb, var(--color-green-dark) 12%, transparent)",
+                        border:
+                          "1px solid color-mix(in srgb, var(--color-green-dark) 40%, transparent)",
+                        borderLeft: "3px solid var(--color-green-mid)",
+                      }}
+                    >
+                      <div className="text-green-light mt-[2px] shrink-0">
+                        {d.icon}
+                      </div>
+                      <p className="font-body font-light text-gray-300 text-[.85rem] leading-[1.7]">
+                        {d.text}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
 
-        {/* ── TABLET ── */}
-        <div className="hidden md:grid lg:hidden grid-cols-2 gap-1">
-          {GALLERY.map((g, i) => (
-            <div
-              key={i}
-              className={`overflow-hidden ${
-                i === 0 ? "col-span-2 aspect-[21/9]" : "aspect-[4/3]"
-              }`}
-            >
-              <GalleryCell src={g.src} />
+            {/* ── RIGHT: 1 hero + 2 medium ── */}
+            <div className="flex flex-col gap-2">
+              <Reveal delay={0.1}>
+                <div className="w-full aspect-[3/2] overflow-hidden rounded-sm">
+                  <GalleryCell src={GALLERY[0].src} />
+                </div>
+              </Reveal>
+
+              <div className="grid grid-cols-2 gap-2">
+                {GALLERY.slice(1, 3).map((g, i) => (
+                  <Reveal key={i} delay={0.18 + i * 0.08}>
+                    <div className="aspect-[4/3] overflow-hidden rounded-sm">
+                      <GalleryCell src={g.src} />
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-
-        {/* ── DESKTOP ── */}
-        <div className="hidden lg:grid grid-cols-2 gap-1">
-          {/* LEFT HERO */}
-          <div className="row-span-2 h-[600px]">
-            <GalleryCell src={GALLERY[0].src} />
-          </div>
-
-          {/* RIGHT GRID */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-1 h-[600px]">
-            {GALLERY.slice(1).map((g, i) => (
-              <GalleryCell key={i} src={g.src} />
-            ))}
           </div>
         </div>
       </section>

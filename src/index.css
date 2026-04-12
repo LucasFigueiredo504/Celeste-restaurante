@@ -1,4 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&display=swap");
 @import "tailwindcss";
+
+/* ── Fonts ─────────────────────────────────────────── */
+
+/* ── Design Tokens ─────────────────────────────────── */
+@theme {
+  /* Palette */
+  --color-black: #0c0d0b;
+  --color-dark: #141a10;
+  --color-dark-mid: #1c2718;
+  --color-green-dark: #2b5218;
+  --color-green-mid: #3d7a22;
+  --color-green-light: #5aaa2e;
+  --color-gold: #c8821a;
+  --color-gold-lt: #dfa040;
+  --color-white: #f5f3ee;
+  --color-off-white: #eceae4;
+  --color-gray-700: #2e2e2b;
+  --color-gray-500: #797872;
+  --color-gray-300: #a8a5a0;
+
+  /* Typography */
+  --font-display: "Bebas Neue", "Barlow Condensed", sans-serif;
+  --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
+  --font-body: "Barlow", sans-serif;
+}
 
 /* ── Resets e base ─────────────────────────────────── */
 @layer base {

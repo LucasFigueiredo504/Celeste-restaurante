@@ -1,9 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { InfoItem } from "../types/types";
 import { EtiquetaLabel, Reveal } from "../App";
-import { T } from "../lib/consts";
 
-/* ─── Info ──────────────────────────────────────────── */
 const INFO_ITEMS: InfoItem[] = [
   {
     icon: <Clock size={16} strokeWidth={1.5} />,
@@ -30,11 +28,7 @@ const INFO_ITEMS: InfoItem[] = [
 
 export function Info() {
   return (
-    <section
-      id="contato"
-      className="px-6 py-20 md:px-12 md:py-32"
-      style={{ background: T.white }}
-    >
+    <section id="contato" className="px-6 py-20 md:px-12 md:py-32 bg-white">
       <div className="max-w-6xl mx-auto">
         {/* HEADER */}
         <div className="text-center mb-16">
@@ -43,15 +37,8 @@ export function Info() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h2
-              className="font-normal leading-none tracking-wide text-[clamp(2rem,10vw,3rem)] md:text-[clamp(2.5rem,5vw,4.5rem)]"
-              style={{
-                fontFamily: T.display,
-                color: T.gray700,
-                letterSpacing: ".05em",
-              }}
-            >
-              VENHA NOS <span style={{ color: T.greenMid }}>VISITAR</span>
+            <h2 className="font-display font-normal text-gray-700 leading-none tracking-[.05em] text-[clamp(2rem,10vw,3rem)] md:text-[clamp(2.5rem,5vw,4.5rem)]">
+              VENHA NOS <span className="text-green-mid">VISITAR</span>
             </h2>
           </Reveal>
         </div>
@@ -63,48 +50,23 @@ export function Info() {
             {INFO_ITEMS.map((item, i) => (
               <Reveal key={item.label} delay={i * 0.08}>
                 <div
-                  className="flex gap-5 mb-5 items-start rounded-md"
+                  className="flex gap-5 mb-5 items-start rounded-md bg-off-white"
                   style={{
                     padding: "1.2rem 1.4rem",
-                    background: T.offWhite,
-                    border: `1px solid ${T.greenDark}15`,
-                    borderLeft: `3px solid ${T.greenMid}`,
+                    border:
+                      "1px solid color-mix(in srgb, var(--color-green-dark) 15%, transparent)",
+                    borderLeft: "3px solid var(--color-green-mid)",
                   }}
                 >
-                  <div
-                    className="flex items-center justify-center rounded shrink-0"
-                    style={{
-                      width: 36,
-                      height: 36,
-                      background: T.greenDark,
-                      color: T.white,
-                    }}
-                  >
+                  <div className="flex items-center justify-center rounded shrink-0 w-9 h-9 bg-green-dark text-white">
                     {item.icon}
                   </div>
 
                   <div>
-                    <strong
-                      className="block font-bold uppercase mb-1"
-                      style={{
-                        fontFamily: T.condensed,
-                        fontSize: ".82rem",
-                        color: T.gray700,
-                        letterSpacing: ".06em",
-                      }}
-                    >
+                    <strong className="font-condensed block font-bold uppercase text-gray-700 text-[.82rem] tracking-[.06em] mb-1">
                       {item.label}
                     </strong>
-
-                    <span
-                      className="font-light whitespace-pre-line"
-                      style={{
-                        fontFamily: T.body,
-                        fontSize: ".82rem",
-                        color: T.gray500,
-                        lineHeight: 1.6,
-                      }}
-                    >
+                    <span className="font-body font-light text-gray-500 whitespace-pre-line text-[.82rem] leading-[1.6]">
                       {item.detail}
                     </span>
                   </div>
@@ -118,7 +80,8 @@ export function Info() {
             <div
               className="rounded-lg overflow-hidden"
               style={{
-                border: `2px solid ${T.greenDark}25`,
+                border:
+                  "2px solid color-mix(in srgb, var(--color-green-dark) 25%, transparent)",
                 boxShadow: "0 8px 32px rgba(0,0,0,.1)",
               }}
             >
@@ -131,21 +94,15 @@ export function Info() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
 
-              <div
-                className="flex items-center gap-3 px-5 py-4"
-                style={{
-                  background: T.greenDark,
-                }}
-              >
-                <MapPin size={14} color={T.greenLight} strokeWidth={2} />
+              <div className="flex items-center gap-3 px-5 py-4 bg-green-dark">
+                <MapPin
+                  size={14}
+                  className="text-green-light"
+                  strokeWidth={2}
+                />
                 <span
-                  className="font-semibold uppercase tracking-widest"
-                  style={{
-                    fontFamily: T.condensed,
-                    fontSize: ".75rem",
-                    letterSpacing: ".14em",
-                    color: `${T.white}90`,
-                  }}
+                  className="font-condensed font-semibold uppercase tracking-[.14em] text-[.75rem]"
+                  style={{ color: "rgba(245,243,238,.9)" }}
                 >
                   ABAETETUBA · PARÁ · BRASIL
                 </span>

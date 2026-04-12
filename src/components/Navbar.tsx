@@ -1,17 +1,9 @@
 import { useEffect, useState } from "react";
-import { T } from "../lib/consts";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "../assets/m_logo.png";
 
-/* ─── Navbar ────────────────────────────────────────── */
-const NAV_LINKS = [
-  "Sobre",
-  "Galeria",
-  "Depoimentos",
-  "Eventos",
-  "Contato",
-] as const;
+const NAV_LINKS = ["Sobre", "Galeria", "Depoimentos", "Contato"] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,59 +23,66 @@ export function Navbar() {
         transition={{ duration: 0.3, ease: "easeOut" }}
         className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center transition-all duration-300 px-6 md:px-12 py-3"
         style={{
-          background: scrolled || menuOpen ? `${T.black}f0` : "transparent",
+          background:
+            scrolled || menuOpen
+              ? "color-mix(in srgb, var(--color-black) 94%, transparent)"
+              : "transparent",
           backdropFilter: scrolled || menuOpen ? "blur(12px)" : "none",
           borderBottom:
             scrolled || menuOpen
-              ? `1px solid ${T.greenDark}60`
+              ? "1px solid color-mix(in srgb, var(--color-green-dark) 60%, transparent)"
               : "1px solid transparent",
         }}
       >
         {/* LOGO */}
-        <a href="#" className="flex items-center">
+        <motion.a
+          href="#"
+          className="flex items-center"
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
           <img
             src={logo}
             alt="Maloca Bela Vista"
             className="w-12 h-12 md:w-16 md:h-16 object-contain"
           />
-        </a>
+        </motion.a>
 
         {/* DESKTOP NAV */}
         <ul className="hidden md:flex gap-10 list-none m-0 p-0">
-          {NAV_LINKS.map((item) => (
-            <li key={item}>
+          {NAV_LINKS.map((item, i) => (
+            <motion.li
+              key={item}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.4,
+                delay: 0.2 + i * 0.08,
+                ease: "easeOut",
+              }}
+            >
               <a
                 href={`#${item.toLowerCase()}`}
-                className="font-semibold uppercase transition-colors duration-200 text-[0.8rem] tracking-[.18em]"
-                style={{
-                  fontFamily: T.condensed,
-                  color: "rgba(245,243,238,.8)",
-                }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = T.greenLight)
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "rgba(245,243,238,.8)")
-                }
+                className="font-condensed font-semibold uppercase transition-colors duration-200 text-[0.8rem] tracking-[.18em] text-white/80 hover:text-green-light"
               >
                 {item}
               </a>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
         {/* MOBILE BUTTON */}
-        <button
+        <motion.button
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded border"
-          style={{
-            borderColor: `${T.greenDark}80`,
-            color: T.white,
-          }}
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded border border-green-dark/80 text-white"
           aria-label="Menu"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.3 }}
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        </motion.button>
       </motion.nav>
 
       {/* MOBILE DRAWER */}
@@ -97,26 +96,30 @@ export function Navbar() {
             className="md:hidden fixed left-0 right-0 z-40 flex flex-col gap-1 p-6"
             style={{
               top: 64,
-              background: `${T.black}f8`,
+              background:
+                "color-mix(in srgb, var(--color-black) 97%, transparent)",
               backdropFilter: "blur(16px)",
-              borderBottom: `1px solid ${T.greenDark}60`,
+              borderBottom:
+                "1px solid color-mix(in srgb, var(--color-green-dark) 60%, transparent)",
             }}
           >
-            {NAV_LINKS.map((item) => (
-              <a
+            {NAV_LINKS.map((item, i) => (
+              <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
                 onClick={() => setMenuOpen(false)}
-                className="font-semibold uppercase tracking-widest block py-3 text-[1.4rem]"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.25, delay: i * 0.06 }}
+                className="font-condensed font-semibold uppercase tracking-widest block py-3 text-[1.4rem] text-white/85"
                 style={{
-                  fontFamily: T.condensed,
-                  color: "rgba(245,243,238,.85)",
                   letterSpacing: ".18em",
-                  borderBottom: `1px solid ${T.greenDark}30`,
+                  borderBottom:
+                    "1px solid color-mix(in srgb, var(--color-green-dark) 30%, transparent)",
                 }}
               >
                 {item}
-              </a>
+              </motion.a>
             ))}
           </motion.div>
         )}
