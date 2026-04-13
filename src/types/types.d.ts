@@ -1,8 +1,3 @@
-export interface FooterCol {
-  title: string;
-  links: string[];
-}
-
 export interface InfoItem {
   icon: React.ReactNode;
   label: string;

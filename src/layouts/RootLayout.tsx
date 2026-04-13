@@ -23,7 +23,7 @@ export default function RootLayout() {
       </main>
 
       <a
-        href="https://wa.me/SEU_NUMERO_AQUI"
+        href="https://wa.me/91992217356"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Fale conosco no WhatsApp"

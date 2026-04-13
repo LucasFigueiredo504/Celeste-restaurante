@@ -56,7 +56,7 @@
     background: var(--color-maloca-950);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-teal-700);
+    background: var(--color-green-mid);
     border-radius: 3px;
   }
 

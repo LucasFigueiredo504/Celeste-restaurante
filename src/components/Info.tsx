@@ -11,7 +11,7 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <Phone size={16} strokeWidth={1.5} />,
     label: "WhatsApp — Ana Paes",
-    detail: "(91) 9 9999-9999\nReservas e Informações",
+    detail: "(91) 9 9221-7356\nReservas e Informações",
   },
   {
     icon: <Mail size={16} strokeWidth={1.5} />,
@@ -66,7 +66,7 @@ export function Info() {
                     <strong className="font-condensed block font-bold uppercase text-gray-700 text-[.82rem] tracking-[.06em] mb-1">
                       {item.label}
                     </strong>
-                    <span className="font-body font-light text-gray-500 whitespace-pre-line text-[.82rem] leading-[1.6]">
+                    <span className="font-body font-light text-gray-600 whitespace-pre-line text-[.82rem] leading-[1.6]">
                       {item.detail}
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export function Info() {
             >
               <iframe
                 title="Maloca Bela Vista — Abaetetuba, Pará"
-                src="https://www.google.com/maps?q=-1.7284406,-48.8942569&hl=pt-BR&z=15&output=embed"
+                src="https://www.google.com/maps?q=Maloca+Bela+Vista+Abaetetuba&hl=pt-BR&z=17&output=embed"
                 className="w-full h-[280px] md:h-[420px] border-0 block"
                 allowFullScreen
                 loading="lazy"

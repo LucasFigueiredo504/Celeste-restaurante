@@ -1,40 +1,56 @@
 import { Facebook, Instagram } from "lucide-react";
 import divider from "../assets/Divider.svg";
 import logo from "../assets/m_logo.png";
-import type { FooterCol } from "../types/types";
 import { motion } from "motion/react";
 import { useRef } from "react";
 import { useInView } from "motion/react";
 
+export interface FooterCol {
+  title: string;
+  links: { title: string; link: string }[];
+}
+
 const FOOTER_COLS: FooterCol[] = [
   {
     title: "Navegação",
-    links: ["Sobre", "Galeria", "Depoimentos", "Eventos", "Contato"],
-  },
-  {
-    title: "Serviços",
     links: [
-      "Aniversários",
-      "Confraternizações",
-      "Eventos Corporativos",
-      "Shows & Festas",
+      { title: "Sobre", link: "/#sobre" },
+      { title: "Galeria", link: "/#galeria" },
+      { title: "Depoimentos", link: "/#depoimentos" },
+      { title: "Contato", link: "/#contato" },
     ],
   },
-  { title: "Contato", links: ["WhatsApp", "Instagram", "Facebook", "E-mail"] },
+  {
+    title: "Contato",
+    links: [
+      { title: "WhatsApp", link: "https://wa.me/91992217356" },
+      {
+        title: "Instagram",
+        link: "https://www.instagram.com/malocabelavista/",
+      },
+      {
+        title: "Facebook",
+        link: "https://www.facebook.com/p/MALOCA-BELA-VISTA-100077718154641/",
+      },
+    ],
+  },
 ];
 
 function FooterReveal({
   children,
   delay = 0,
+  className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
+  className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   return (
     <motion.div
       ref={ref}
+      className={className}
       initial={{ opacity: 0, y: 18 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay, ease: [0.25, 0.8, 0.35, 1] }}
@@ -71,9 +87,9 @@ export function Footer() {
             className="mb-12 pb-12 border-b grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16"
             style={{ borderColor: "rgba(245,243,238,.08)" }}
           >
-            {/* LOGO + TEXT */}
-            <FooterReveal delay={0}>
-              <div className="lg:col-span-1">
+            {/* LOGO + TEXT — spans 2 cols so nav cols sit aligned to the right */}
+            <FooterReveal delay={0} className="lg:col-span-2">
+              <div>
                 <img
                   src={logo}
                   alt="Maloca Bela Vista"
@@ -84,8 +100,8 @@ export function Footer() {
                   className="font-body font-light max-w-[220px] text-[.82rem] leading-[1.8]"
                   style={{ color: "rgba(245,243,238,.35)" }}
                 >
-                  Bar e espaço de eventos à beira do rio, em Abaetetuba, Pará.
-                  Um lugar com alma amazônica para seus momentos especiais.
+                  Bar e espaço de eventos em Abaetetuba, Pará. Um lugar com alma
+                  amazônica para seus momentos especiais.
                 </p>
               </div>
             </FooterReveal>
@@ -99,13 +115,13 @@ export function Footer() {
                   </h4>
                   <ul className="list-none p-0 m-0">
                     {col.links.map((l) => (
-                      <li key={l} className="mb-3">
+                      <li key={l.title} className="mb-3">
                         <a
-                          href="#"
+                          href={l.link}
                           className="font-body font-light no-underline text-[.82rem]"
                           style={{ color: "rgba(245,243,238,.38)" }}
                         >
-                          {l}
+                          {l.title}
                         </a>
                       </li>
                     ))}
@@ -126,21 +142,28 @@ export function Footer() {
               </p>
 
               <div className="flex gap-4 justify-center flex-1">
-                {[<Instagram size={14} />, <Facebook size={14} />].map(
-                  (icon, i) => (
-                    <a
-                      key={i}
-                      href="#"
-                      className="flex items-center justify-center w-9 h-9 rounded transition-colors duration-200 text-green-light"
-                      style={{
-                        border:
-                          "1px solid color-mix(in srgb, var(--color-green-dark) 70%, transparent)",
-                      }}
-                    >
-                      {icon}
-                    </a>
-                  ),
-                )}
+                {[
+                  {
+                    link: "https://www.instagram.com/malocabelavista/",
+                    icon: <Instagram size={14} />,
+                  },
+                  {
+                    link: "https://www.facebook.com/p/MALOCA-BELA-VISTA-100077718154641/",
+                    icon: <Facebook size={14} />,
+                  },
+                ].map((item, i) => (
+                  <a
+                    key={i}
+                    href={item.link}
+                    className="flex items-center justify-center w-9 h-9 rounded transition-colors duration-200 text-green-light"
+                    style={{
+                      border:
+                        "1px solid color-mix(in srgb, var(--color-green-dark) 70%, transparent)",
+                    }}
+                  >
+                    {item.icon}
+                  </a>
+                ))}
               </div>
 
               <p

@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "../assets/m_logo.png";
 
-const NAV_LINKS = ["Sobre", "Galeria", "Depoimentos", "Contato"] as const;
+const NAV_LINKS = ["Sobre", "Galeria", "Avaliações", "Contato"] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);

@@ -57,7 +57,7 @@ export function Testimonials() {
       <DividerEdge topColor="var(--color-black)" botColor="var(--color-dark)" />
 
       <section
-        id="depoimentos"
+        id="avaliações"
         className="relative overflow-hidden px-6 py-20 md:px-12 md:py-32 bg-dark"
       >
         {/* PATTERN */}
@@ -74,7 +74,7 @@ export function Testimonials() {
           {/* HEADER */}
           <div className="text-center mb-12 md:mb-20">
             <Reveal>
-              <EtiquetaLabel>Depoimentos</EtiquetaLabel>
+              <EtiquetaLabel>Avaliações</EtiquetaLabel>
             </Reveal>
 
             <Reveal delay={0.08}>
@@ -169,7 +169,7 @@ export function Testimonials() {
           <div className="flex items-center justify-center gap-5">
             <button
               onClick={prev}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light"
+              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light hover:cursor-pointer"
               style={{
                 borderColor:
                   "color-mix(in srgb, var(--color-green-dark) 80%, transparent)",
@@ -197,7 +197,7 @@ export function Testimonials() {
 
             <button
               onClick={next}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light"
+              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light hover:cursor-pointer"
               style={{
                 borderColor:
                   "color-mix(in srgb, var(--color-green-dark) 80%, transparent)",

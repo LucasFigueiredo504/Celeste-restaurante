@@ -23,7 +23,6 @@ export function About() {
                   border: "1px solid rgba(200,130,26,.25)",
                 }}
               />
-
               <div
                 className="absolute rounded bg-cover bg-center"
                 style={{
@@ -35,7 +34,6 @@ export function About() {
                   border: "2px solid var(--color-off-white)",
                 }}
               />
-
               <div
                 className="absolute rounded bg-cover bg-center"
                 style={{
@@ -51,36 +49,16 @@ export function About() {
           </Reveal>
         </div>
 
-        {/* MOBILE / TABLET STACK */}
-        <div className="md:hidden">
-          <Reveal>
-            <div className="flex flex-col gap-2">
-              <div
-                className="w-full h-[200px] sm:h-[280px] rounded-md bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${food})`,
-                  boxShadow: "0 12px 40px rgba(0,0,0,.12)",
-                }}
-              />
-              <div
-                className="w-full h-[160px] sm:h-[200px] rounded-md bg-cover bg-center"
-                style={{
-                  backgroundImage: `url(${drinks})`,
-                  boxShadow: "0 8px 30px rgba(0,0,0,.1)",
-                }}
-              />
-            </div>
-          </Reveal>
-        </div>
-
         {/* TEXT */}
         <div>
           <Reveal>
-            <EtiquetaLabel dark>Sobre Nós</EtiquetaLabel>
+            <div className="flex justify-center md:justify-start">
+              <EtiquetaLabel dark>Sobre Nós</EtiquetaLabel>
+            </div>
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h2 className="font-display font-normal text-gray-700 leading-none mb-6 tracking-[.04em] text-[clamp(2.2rem,10vw,3.5rem)] md:text-[clamp(2.8rem,5vw,4.5rem)]">
+            <h2 className="font-display font-normal text-gray-700 leading-none mb-6 tracking-[.04em] text-center md:text-left text-[clamp(2.2rem,10vw,3.5rem)] md:text-[clamp(2.8rem,5vw,4.5rem)]">
               UM ESPAÇO
               <br />
               <span className="text-green-mid">COM ALMA</span>
@@ -107,8 +85,37 @@ export function About() {
             </div>
           </Reveal>
 
+          {/* MOBILE IMAGE — between divider and paragraph */}
+          <div className="md:hidden mb-8">
+            <Reveal delay={0.14}>
+              <div className="relative w-full h-[220px] sm:h-[270px] rounded-md overflow-hidden">
+                <img src={food} alt="" className="w-full h-full object-cover" />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.18))",
+                  }}
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.18}>
+              <div
+                className="relative w-4/5 mx-auto -mt-10 rounded-md overflow-hidden shadow-xl"
+                style={{ border: "3px solid var(--color-white)" }}
+              >
+                <img
+                  src={drinks}
+                  alt=""
+                  className="w-full h-[130px] sm:h-[160px] object-cover"
+                />
+              </div>
+            </Reveal>
+          </div>
+
           <Reveal delay={0.16}>
-            <p className="font-body font-light text-gray-500 mb-16 text-[.95rem] leading-[1.9]">
+            <p className="font-body font-light text-gray-500 mb-10 text-[.95rem] leading-[1.9] text-center md:text-left">
               Localizado às margens do rio, a Maloca Bela Vista é um bar e
               espaço de eventos que combina a beleza natural da região amazônica
               com estrutura completa para a realização dos seus eventos mais
@@ -128,7 +135,6 @@ export function About() {
               <div className="font-display flex items-center justify-center rounded-full shrink-0 w-[42px] h-[42px] bg-green-dark text-white text-[1rem]">
                 AP
               </div>
-
               <div>
                 <strong className="font-condensed block font-bold uppercase text-gray-700 text-[.9rem]">
                   Ana Paes

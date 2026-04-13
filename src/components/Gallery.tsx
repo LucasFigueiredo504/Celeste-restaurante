@@ -69,13 +69,16 @@ export function Gallery() {
             {/* ── LEFT: text ── */}
             <div className="lg:sticky lg:top-28">
               <Reveal>
-                <EtiquetaLabel>Galeria</EtiquetaLabel>
+                <div className="flex justify-center lg:justify-start">
+                  <EtiquetaLabel>Galeria</EtiquetaLabel>
+                </div>
               </Reveal>
 
               <Reveal delay={0.08}>
                 <h2
                   className="font-display font-normal text-white leading-none tracking-[.06em] mb-6
-                             text-[clamp(2.8rem,10vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)]"
+                             text-[clamp(2.8rem,10vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)]
+                             text-center lg:text-left"
                 >
                   NOSSO
                   <br />
@@ -105,10 +108,10 @@ export function Gallery() {
               </Reveal>
 
               <Reveal delay={0.18}>
-                <p className="font-body font-light text-gray-300 text-[.95rem] leading-[1.9] mb-8">
+                <p className="font-body font-light text-gray-300 text-[.95rem] leading-[1.9] mb-8 text-center lg:text-left">
                   Aniversários, confraternizações, reuniões empresariais ou
-                  simplesmente um fim de tarde com os amigos — aqui, cada
-                  momento se torna uma experiência única.
+                  simplesmente um fim de tarde com os amigos. Aqui, cada momento
+                  se torna uma experiência única.
                 </p>
               </Reveal>
 
