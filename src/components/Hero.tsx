@@ -42,7 +42,7 @@ export function Hero() {
           </motion.div>
 
           {/* TITLE */}
-          <motion.div
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
@@ -69,7 +69,7 @@ export function Hero() {
             <div className="font-display text-green-light tracking-[.25em] text-[clamp(2rem,10vw,2.8rem)] md:text-[clamp(2rem,4vw,3rem)]">
               BELA VISTA
             </div>
-          </motion.div>
+          </motion.h1>
         </div>
       </section>
 
