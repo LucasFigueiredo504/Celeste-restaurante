@@ -14,16 +14,6 @@ export function About() {
           <Reveal>
             <div className="relative h-[520px]">
               <div
-                className="absolute rounded-full"
-                style={{
-                  top: -16,
-                  left: -16,
-                  width: 110,
-                  height: 110,
-                  border: "1px solid rgba(200,130,26,.25)",
-                }}
-              />
-              <div
                 className="absolute rounded bg-cover bg-center"
                 style={{
                   top: 0,
