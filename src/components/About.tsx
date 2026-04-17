@@ -108,7 +108,7 @@ export function About() {
                 <img
                   src={drinks}
                   alt=""
-                  className="w-full h-[130px] sm:h-[160px] object-cover"
+                  className="w-full h-[180px] sm:h-[160px] object-cover"
                 />
               </div>
             </Reveal>
