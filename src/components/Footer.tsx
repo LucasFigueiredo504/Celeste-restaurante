@@ -1,5 +1,5 @@
 import { Facebook, Instagram } from "lucide-react";
-import divider from "../assets/Divider.svg";
+import divider from "../assets/divider.svg";
 import logo from "../assets/m_logo.png";
 import { motion } from "motion/react";
 import { useRef } from "react";
