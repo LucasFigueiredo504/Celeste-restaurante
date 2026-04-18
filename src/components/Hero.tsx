@@ -6,8 +6,6 @@ export function Hero() {
   return (
     <>
       <section className="min-h-screen flex flex-col justify-center items-center text-center relative overflow-hidden bg-black">
-        {/* PATTERN */}
-
         {/* GRADIENT */}
         <div
           className="absolute inset-0"
@@ -71,12 +69,10 @@ export function Hero() {
             </div>
           </motion.h1>
         </div>
+        <div className="absolute -bottom-5 left-0 h-10 w-full">
+          <DividerEdge topColor="var(--color-white)" botColor="" flip />
+        </div>
       </section>
-
-      <DividerEdge
-        topColor="var(--color-green-dark)"
-        botColor="var(--color-white)"
-      />
     </>
   );
 }

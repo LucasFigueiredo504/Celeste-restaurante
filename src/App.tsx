@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 
-import divider from "./assets/Divider.svg";
+import divider from "./assets/divider.svg";
 import { Footer } from "./components/Footer";
 import { Info } from "./components/Info";
 import { Hero } from "./components/Hero";
