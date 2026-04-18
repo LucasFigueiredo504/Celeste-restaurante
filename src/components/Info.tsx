@@ -88,7 +88,7 @@ export function Info() {
               <iframe
                 title="Maloca Bela Vista — Abaetetuba, Pará"
                 src="https://www.google.com/maps?q=Maloca+Bela+Vista+Abaetetuba&hl=pt-BR&z=17&output=embed"
-                className="w-full h-[280px] md:h-[420px] border-0 block"
+                className="w-full h-[280px] md:h-[430px] border-0 block"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

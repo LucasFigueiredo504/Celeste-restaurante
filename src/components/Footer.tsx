@@ -155,6 +155,7 @@ export function Footer() {
                   <a
                     key={i}
                     href={item.link}
+                    target="blank"
                     className="flex items-center justify-center w-9 h-9 rounded transition-colors duration-200 text-green-light"
                     style={{
                       border:

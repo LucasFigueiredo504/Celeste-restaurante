@@ -22,7 +22,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Marcos Lima",
     initials: "ML",
     stars: 5,
-    text: "Um lugar muito bonito e agradável, localizada na beira do rio — uma vista perfeita para o mar.",
+    text: "Um lugar muito bonito e agradável, localizada na beira do rio, uma vista perfeita para o rio.",
   },
   {
     name: "Aurora Lays",
