@@ -16,7 +16,7 @@ const FOOTER_COLS: FooterCol[] = [
     links: [
       { title: "Sobre", link: "/#sobre" },
       { title: "Galeria", link: "/#galeria" },
-      { title: "Depoimentos", link: "/#depoimentos" },
+      { title: "Avaliações", link: "/#avaliações" },
       { title: "Contato", link: "/#contato" },
     ],
   },
@@ -100,8 +100,7 @@ export function Footer() {
                   className="font-body font-light max-w-[220px] text-[.82rem] leading-[1.8]"
                   style={{ color: "rgba(245,243,238,.35)" }}
                 >
-                  Bar e espaço de eventos em Abaetetuba, Pará. Um lugar com alma
-                  amazônica para seus momentos especiais.
+                  Um lugar com alma amazônica para seus momentos especiais.
                 </p>
               </div>
             </FooterReveal>
