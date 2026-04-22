@@ -23,14 +23,14 @@ const FOOTER_COLS: FooterCol[] = [
   {
     title: "Contato",
     links: [
-      { title: "WhatsApp", link: "https://wa.me/91992217356" },
+      { title: "WhatsApp", link: "https://wa.me/91900000000" },
       {
         title: "Instagram",
-        link: "https://www.instagram.com/malocabelavista/",
+        link: "https://www.instagram.com",
       },
       {
         title: "Facebook",
-        link: "https://www.facebook.com/p/MALOCA-BELA-VISTA-100077718154641/",
+        link: "https://www.facebook.com",
       },
     ],
   },

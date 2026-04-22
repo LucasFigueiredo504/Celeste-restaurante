@@ -1,43 +1,66 @@
 @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&display=swap");
 @import "tailwindcss";
 
-/* ── Fonts ─────────────────────────────────────────── */
+/* ── Design Tokens (SOURCE OF TRUTH) ───────────────── */
+:root {
+  /* Backgrounds */
+  --color-black: #0b0f0e;
+  --color-dark: #121918;
+  --color-dark-mid: #182320;
 
-/* ── Design Tokens ─────────────────────────────────── */
-@theme {
-  /* Palette */
-  --color-black: #0c0d0b;
-  --color-dark: #141a10;
-  --color-dark-mid: #1c2718;
-  --color-green-dark: #2b5218;
-  --color-green-mid: #3d7a22;
-  --color-green-light: #5aaa2e;
-  --color-gold: #c8821a;
-  --color-gold-lt: #dfa040;
-  --color-white: #f5f3ee;
-  --color-off-white: #eceae4;
-  --color-gray-700: #2e2e2b;
-  --color-gray-500: #797872;
-  --color-gray-300: #a8a5a0;
+  /* Brand */
+  --color-brand-dark: #2a3532;
+  --color-brand-mid: #22a79d;
+  --color-brand-light: #7adbd2;
+
+  /* Accent */
+  --color-accent: #f5b841;
+  --color-accent-lt: #faefcc;
+
+  /* Neutrals */
+  --color-white: #fdfaf2;
+  --color-off-white: #f4edd8;
+
+  /* Grays */
+  --color-gray-700: #25302e;
+  --color-gray-500: #6a817c;
+  --color-gray-300: #aabdb8;
+
+  /* Semantic (used in UI) */
+  --color-background: var(--color-black);
+  --color-text-base: var(--color-white);
 
   /* Typography */
   --font-display: "Bebas Neue", "Barlow Condensed", sans-serif;
   --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
   --font-body: "Barlow", sans-serif;
+
+  color-scheme: dark;
 }
 
-/* ── Resets e base ─────────────────────────────────── */
+/* ── Tailwind Theme Bridge (optional but recommended) ─ */
+@theme {
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-mid: var(--color-brand-mid);
+  --color-brand-light: var(--color-brand-light);
+
+  --color-accent: var(--color-accent);
+  --color-accent-lt: var(--color-accent-lt);
+
+  --color-background: var(--color-background);
+  --color-text-base: var(--color-text-base);
+
+  --font-display: var(--font-display);
+  --font-condensed: var(--font-condensed);
+  --font-body: var(--font-body);
+}
+
+/* ── Base / Reset ─────────────────────────────────── */
 @layer base {
   *,
   *::before,
   *::after {
     box-sizing: border-box;
-  }
-
-  :root {
-    color-scheme: dark;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -46,22 +69,26 @@
     color: var(--color-text-base);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Scrollbar personalizada */
+  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
   }
+
   ::-webkit-scrollbar-track {
-    background: var(--color-maloca-950);
+    background: var(--color-dark);
   }
+
   ::-webkit-scrollbar-thumb {
-    background: var(--color-green-mid);
+    background: var(--color-brand-mid);
     border-radius: 3px;
   }
 
+  /* Selection */
   ::selection {
-    background: var(--color-teal-700);
-    color: var(--color-terra-50);
+    background: var(--color-brand-light);
+    color: var(--color-accent-lt);
   }
 }

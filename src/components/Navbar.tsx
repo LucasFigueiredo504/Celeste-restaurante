@@ -30,7 +30,7 @@ export function Navbar() {
           backdropFilter: scrolled || menuOpen ? "blur(12px)" : "none",
           borderBottom:
             scrolled || menuOpen
-              ? "1px solid color-mix(in srgb, var(--color-green-dark) 60%, transparent)"
+              ? "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)"
               : "1px solid transparent",
         }}
       >
@@ -64,7 +64,7 @@ export function Navbar() {
             >
               <a
                 href={`#${item.toLowerCase()}`}
-                className="font-condensed font-semibold uppercase transition-colors duration-200 text-[0.8rem] tracking-[.18em] text-white/80 hover:text-green-light"
+                className="font-condensed font-semibold uppercase transition-colors duration-200 text-[0.8rem] tracking-[.18em] text-white/80 hover:text-brand-light"
               >
                 {item}
               </a>
@@ -75,7 +75,7 @@ export function Navbar() {
         {/* MOBILE BUTTON */}
         <motion.button
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex items-center justify-center w-10 h-10 rounded border border-green-dark/80 text-white"
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded border border-brand-dark/80 text-white"
           aria-label="Menu"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -100,7 +100,7 @@ export function Navbar() {
                 "color-mix(in srgb, var(--color-black) 97%, transparent)",
               backdropFilter: "blur(16px)",
               borderBottom:
-                "1px solid color-mix(in srgb, var(--color-green-dark) 60%, transparent)",
+                "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)",
             }}
           >
             {NAV_LINKS.map((item, i) => (
@@ -115,7 +115,7 @@ export function Navbar() {
                 style={{
                   letterSpacing: ".18em",
                   borderBottom:
-                    "1px solid color-mix(in srgb, var(--color-green-dark) 30%, transparent)",
+                    "1px solid color-mix(in srgb, var(--color-brand-dark) 30%, transparent)",
                 }}
               >
                 {item}

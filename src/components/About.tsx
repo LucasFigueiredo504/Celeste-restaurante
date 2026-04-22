@@ -51,7 +51,7 @@ export function About() {
             <h2 className="font-display font-normal text-gray-700 leading-none mb-6 tracking-[.04em] text-center md:text-left text-[clamp(2.2rem,10vw,3.5rem)] md:text-[clamp(2.8rem,5vw,4.5rem)]">
               UM ESPAÇO
               <br />
-              <span className="text-green-mid">COM ALMA</span>
+              <span className="text-accent">COM ALMA</span>
               <br />
               AMAZÔNICA
             </h2>
@@ -59,9 +59,9 @@ export function About() {
 
           <Reveal delay={0.12}>
             <div className="flex items-center gap-4 mb-8">
-              <div className="bg-green-dark" style={{ width: 40, height: 1 }} />
+              <div className="bg-brand-dark" style={{ width: 40, height: 1 }} />
               <div
-                className="rounded-full bg-gold"
+                className="rounded-full bg-accent"
                 style={{ width: 7, height: 7 }}
               />
               <div
@@ -69,7 +69,7 @@ export function About() {
                 style={{
                   height: 1,
                   background:
-                    "color-mix(in srgb, var(--color-green-dark) 30%, transparent)",
+                    "color-mix(in srgb, var(--color-brand-dark) 30%, transparent)",
                 }}
               />
             </div>
@@ -106,7 +106,7 @@ export function About() {
 
           <Reveal delay={0.16}>
             <p className="font-body font-light text-gray-500 mb-10 text-[.95rem] leading-[1.9] text-center md:text-left">
-              Localizado às margens do rio, a Maloca Vila Bar é um bar e espaço
+              Localizado às margens do mar, a Maloca Vila Bar é um bar e espaço
               de eventos que combina a beleza natural da região amazônica com
               estrutura completa para a realização dos seus eventos mais
               especiais.
@@ -118,18 +118,18 @@ export function About() {
               className="flex items-center gap-4 rounded px-6 py-5 bg-off-white"
               style={{
                 border:
-                  "1px solid color-mix(in srgb, var(--color-green-dark) 20%, transparent)",
-                borderLeft: "3px solid var(--color-green-mid)",
+                  "1px solid color-mix(in srgb, var(--color-brand-dark) 20%, transparent)",
+                borderLeft: "3px solid var(--color-accent)",
               }}
             >
-              <div className="font-display flex items-center justify-center rounded-full shrink-0 w-[42px] h-[42px] bg-green-dark text-white text-[1rem]">
+              <div className="font-display flex items-center justify-center rounded-full shrink-0 w-[42px] h-[42px] bg-brand-dark text-white text-[1rem]">
                 RM
               </div>
               <div>
                 <strong className="font-condensed block font-bold uppercase text-gray-700 text-[.9rem]">
                   Rodrigo Moura
                 </strong>
-                <span className="font-body text-xs text-green-mid">
+                <span className="font-body text-xs text-accent">
                   Gerência · Maloca Vila Bar
                 </span>
               </div>

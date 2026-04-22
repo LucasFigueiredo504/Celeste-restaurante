@@ -10,7 +10,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Jacqueline Ramos",
     initials: "JR",
     stars: 5,
-    text: "Lugar aconchegante com uma vista maravilhosa pro rio e um belo pôr do sol.",
+    text: "Lugar aconchegante com uma vista maravilhosa pro mar e um belo pôr do sol.",
   },
   {
     name: "Anderlei C. Vilhena",
@@ -22,7 +22,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Marcos Lima",
     initials: "ML",
     stars: 5,
-    text: "Um lugar muito bonito e agradável, localizada na beira do rio, uma vista perfeita para o rio.",
+    text: "Um lugar muito bonito e agradável, localizada na beira do mar, uma vista perfeita para o mar.",
   },
   {
     name: "Aurora Lays",
@@ -81,7 +81,7 @@ export function Testimonials() {
               <h2 className="font-display font-normal text-white leading-none tracking-[.06em] text-[clamp(2.5rem,10vw,4rem)] md:text-[clamp(3rem,6vw,5.5rem)]">
                 O QUE DIZEM
                 <br />
-                <span className="text-green-light">NOSSOS CLIENTES</span>
+                <span className="text-accent">NOSSOS CLIENTES</span>
               </h2>
             </Reveal>
           </div>
@@ -102,28 +102,31 @@ export function Testimonials() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: i * 0.07 }}
-                  className="flex flex-col gap-5 relative rounded p-8 bg-dark-mid"
+                  className="flex flex-col gap-5 relative rounded p-8 bg-brand-dark"
                   style={{
                     border:
-                      "1px solid color-mix(in srgb, var(--color-green-dark) 60%, transparent)",
-                    borderTop: "3px solid var(--color-green-mid)",
+                      "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)",
+                    borderTop: "3px solid var(--color-accent)",
                   }}
                 >
+                  {/* QUOTE ICON */}
                   <div className="absolute top-5 right-6 opacity-10">
                     <Quote size={36} className="text-white" />
                   </div>
 
+                  {/* STARS */}
                   <div className="flex gap-1">
                     {Array.from({ length: t.stars }).map((_, s) => (
                       <Star
                         key={s}
                         size={13}
-                        className="fill-gold text-gold"
+                        className="fill-accent text-accent"
                         strokeWidth={0}
                       />
                     ))}
                   </div>
 
+                  {/* TEXT */}
                   <p
                     className="font-body font-light italic flex-1 text-[.88rem] leading-[1.85]"
                     style={{ color: "rgba(245,243,238,.85)" }}
@@ -131,18 +134,19 @@ export function Testimonials() {
                     "{t.text}"
                   </p>
 
+                  {/* AUTHOR */}
                   <div
                     className="flex items-center gap-4 pt-4"
                     style={{
                       borderTop:
-                        "1px solid color-mix(in srgb, var(--color-green-dark) 50%, transparent)",
+                        "1px solid color-mix(in srgb, var(--color-brand-dark) 50%, transparent)",
                     }}
                   >
                     <div
-                      className="font-display flex items-center justify-center rounded-full shrink-0 w-10 h-10 bg-green-dark text-white text-[.9rem]"
+                      className="font-display flex items-center justify-center rounded-full shrink-0 w-10 h-10 bg-brand-dark text-white text-[.9rem]"
                       style={{
                         border:
-                          "2px solid color-mix(in srgb, var(--color-green-mid) 60%, transparent)",
+                          "2px solid color-mix(in srgb, var(--color-brand-mid) 60%, transparent)",
                       }}
                     >
                       {t.initials}
@@ -165,14 +169,14 @@ export function Testimonials() {
             </motion.div>
           </AnimatePresence>
 
-          {/* NAV — only 2 dots */}
+          {/* NAV */}
           <div className="flex items-center justify-center gap-5">
             <button
               onClick={prev}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light hover:cursor-pointer"
+              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-brand-light hover:cursor-pointer"
               style={{
                 borderColor:
-                  "color-mix(in srgb, var(--color-green-dark) 80%, transparent)",
+                  "color-mix(in srgb, var(--color-brand-dark) 80%, transparent)",
               }}
             >
               <ChevronLeft size={18} />
@@ -184,7 +188,7 @@ export function Testimonials() {
                   key={i}
                   onClick={() => setPage(i)}
                   className={`h-2 rounded transition-all duration-300 ${
-                    i === page ? "w-6 bg-green-light" : "w-2"
+                    i === page ? "w-6 bg-brand-light" : "w-2"
                   }`}
                   style={
                     i !== page
@@ -197,10 +201,10 @@ export function Testimonials() {
 
             <button
               onClick={next}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-green-light hover:cursor-pointer"
+              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-brand-light hover:cursor-pointer"
               style={{
                 borderColor:
-                  "color-mix(in srgb, var(--color-green-dark) 80%, transparent)",
+                  "color-mix(in srgb, var(--color-brand-dark) 80%, transparent)",
               }}
             >
               <ChevronRight size={18} />

@@ -11,7 +11,7 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, color-mix(in srgb, var(--color-dark) 95%, transparent) 0%, color-mix(in srgb, var(--color-green-dark) 60%, transparent) 50%, color-mix(in srgb, var(--color-green-dark) 94%, transparent) 100%)",
+              "linear-gradient(to bottom, color-mix(in srgb, var(--color-dark) 95%, transparent) 0%, color-mix(in srgb, var(--color-brand-dark) 60%, transparent) 50%, color-mix(in srgb, var(--color-brand-dark) 94%, transparent) 100%)",
           }}
         />
         <div
@@ -30,13 +30,13 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="inline-flex items-center gap-3 mb-10 px-6 py-2 border border-gold"
+            className="inline-flex items-center gap-3 mb-10 px-6 py-2 border border-accent"
           >
-            <div className="h-px w-7 bg-gold" />
-            <span className="font-condensed uppercase text-[0.6rem] md:text-[0.68rem] tracking-[.22em] text-gold-lt">
+            <div className="h-px w-7 bg-accent" />
+            <span className="font-condensed uppercase text-[0.6rem] md:text-[0.68rem] tracking-[.22em] text-accent-lt">
               Bar &amp; Eventos — Abaetetuba, Pará
             </span>
-            <div className="h-px w-7 bg-gold" />
+            <div className="h-px w-7 bg-accent" />
           </motion.div>
 
           {/* TITLE */}
@@ -54,16 +54,16 @@ export function Hero() {
               MALOCA
             </div>
 
-            {/* GOLD LINE */}
+            {/* ACCENT LINE */}
             <div
               className="w-full h-px"
               style={{
                 background:
-                  "linear-gradient(to right, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent)",
+                  "linear-gradient(to right, transparent, var(--color-accent) 30%, var(--color-accent) 70%, transparent)",
               }}
             />
 
-            <div className="font-display text-green-light tracking-[.25em] text-[clamp(2rem,10vw,2.8rem)] md:text-[clamp(2rem,4vw,3rem)]">
+            <div className="font-display text-accent tracking-[.25em] text-[clamp(2rem,10vw,2.8rem)] md:text-[clamp(2rem,4vw,3rem)]">
               VILA BAR
             </div>
           </motion.h1>

@@ -1,6 +1,6 @@
 import { DividerEdge, EtiquetaLabel, Reveal } from "../App";
 import local_1 from "../assets/local_1.jpg";
-import local_2 from "../assets/local_2.webp";
+import local_2 from "../assets/local_2.jpg";
 import local_3 from "../assets/local_3.jpg";
 import local_4 from "../assets/local_4.jpg";
 import food from "../assets/food.jpg";
@@ -18,7 +18,7 @@ const GALLERY = [
 const DESTAQUES = [
   {
     icon: <Waves size={15} strokeWidth={1.5} />,
-    text: "Vista privilegiada para o rio",
+    text: "Vista privilegiada para o mar",
   },
   {
     icon: <Sun size={15} strokeWidth={1.5} />,
@@ -52,7 +52,7 @@ function GalleryCell({ src }: { src: string }) {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(160deg, color-mix(in srgb, var(--color-green-dark) 30%, transparent), transparent 60%)",
+            "linear-gradient(160deg, color-mix(in srgb, var(--color-brand-dark) 30%, transparent), transparent 60%)",
         }}
       />
     </motion.div>
@@ -86,18 +86,18 @@ export function Gallery() {
                 >
                   NOSSO
                   <br />
-                  <span className="text-green-light">ESPAÇO</span>
+                  <span className="text-accent">ESPAÇO</span>
                 </h2>
               </Reveal>
 
               <Reveal delay={0.13}>
                 <div className="flex items-center gap-4 mb-8">
                   <div
-                    className="bg-green-dark"
+                    className="bg-brand-dark"
                     style={{ width: 40, height: 1 }}
                   />
                   <div
-                    className="rounded-full bg-gold"
+                    className="rounded-full bg-accent"
                     style={{ width: 7, height: 7 }}
                   />
                   <div
@@ -105,7 +105,7 @@ export function Gallery() {
                     style={{
                       height: 1,
                       background:
-                        "color-mix(in srgb, var(--color-green-dark) 30%, transparent)",
+                        "color-mix(in srgb, var(--color-brand-dark) 30%, transparent)",
                     }}
                   />
                 </div>
@@ -127,13 +127,13 @@ export function Gallery() {
                       className="flex items-start gap-4 px-5 py-4 rounded-sm"
                       style={{
                         background:
-                          "color-mix(in srgb, var(--color-green-dark) 12%, transparent)",
+                          "color-mix(in srgb, var(--color-brand-dark) 12%, transparent)",
                         border:
-                          "1px solid color-mix(in srgb, var(--color-green-dark) 40%, transparent)",
-                        borderLeft: "3px solid var(--color-green-mid)",
+                          "1px solid color-mix(in srgb, var(--color-brand-dark) 40%, transparent)",
+                        borderLeft: "3px solid var(--color-accent)",
                       }}
                     >
-                      <div className="text-green-light mt-[2px] shrink-0">
+                      <div className="text-accent mt-[2px] shrink-0">
                         {d.icon}
                       </div>
                       <p className="font-body font-light text-gray-300 text-[.85rem] leading-[1.7]">
