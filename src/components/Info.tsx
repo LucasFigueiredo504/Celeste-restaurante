@@ -10,19 +10,18 @@ const INFO_ITEMS: InfoItem[] = [
   },
   {
     icon: <Phone size={16} strokeWidth={1.5} />,
-    label: "WhatsApp — Ana Paes",
-    detail: "(91) 9 9221-7356\nReservas e Informações",
+    label: "WhatsApp — Rodrigo Moraes",
+    detail: "(91) 9 0000-0000\nReservas e Informações",
   },
   {
     icon: <Mail size={16} strokeWidth={1.5} />,
     label: "E-mail",
-    detail: "malocabelavista@email.com.br",
+    detail: "malocavilabar@email.com.br",
   },
   {
     icon: <MapPin size={16} strokeWidth={1.5} />,
     label: "Localização",
-    detail:
-      "Abaetetuba, Pará — Brasil\nR.Nomindo de Carvalho, 16802 , Algodoal, Anexo ao Porto Bela Vista",
+    detail: "Abaetetuba, Pará — Brasil\nRua Carvalho, 2020 , Algodoal",
   },
 ];
 
@@ -86,7 +85,7 @@ export function Info() {
               }}
             >
               <iframe
-                title="Maloca Bela Vista — Abaetetuba, Pará"
+                title="Maloca Vila Bar — Abaetetuba, Pará"
                 src="https://www.google.com/maps?q=Maloca+Bela+Vista+Abaetetuba&hl=pt-BR&z=17&output=embed"
                 className="w-full h-[280px] md:h-[430px] border-0 block"
                 allowFullScreen

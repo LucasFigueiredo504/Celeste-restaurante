@@ -63,9 +63,8 @@ export function Hero() {
               }}
             />
 
-            {/* BELA VISTA */}
             <div className="font-display text-green-light tracking-[.25em] text-[clamp(2rem,10vw,2.8rem)] md:text-[clamp(2rem,4vw,3rem)]">
-              BELA VISTA
+              VILA BAR
             </div>
           </motion.h1>
         </div>

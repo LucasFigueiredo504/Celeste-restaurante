@@ -106,9 +106,9 @@ export function About() {
 
           <Reveal delay={0.16}>
             <p className="font-body font-light text-gray-500 mb-10 text-[.95rem] leading-[1.9] text-center md:text-left">
-              Localizado às margens do rio, a Maloca Bela Vista é um bar e
-              espaço de eventos que combina a beleza natural da região amazônica
-              com estrutura completa para a realização dos seus eventos mais
+              Localizado às margens do rio, a Maloca Vila Bar é um bar e espaço
+              de eventos que combina a beleza natural da região amazônica com
+              estrutura completa para a realização dos seus eventos mais
               especiais.
             </p>
           </Reveal>
@@ -123,14 +123,14 @@ export function About() {
               }}
             >
               <div className="font-display flex items-center justify-center rounded-full shrink-0 w-[42px] h-[42px] bg-green-dark text-white text-[1rem]">
-                AP
+                RM
               </div>
               <div>
                 <strong className="font-condensed block font-bold uppercase text-gray-700 text-[.9rem]">
-                  Ana Paes
+                  Rodrigo Moura
                 </strong>
                 <span className="font-body text-xs text-green-mid">
-                  Gerência · Maloca Bela Vista
+                  Gerência · Maloca Vila Bar
                 </span>
               </div>
             </div>

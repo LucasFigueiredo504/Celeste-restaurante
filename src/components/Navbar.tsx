@@ -44,7 +44,7 @@ export function Navbar() {
         >
           <img
             src={logo}
-            alt="Maloca Bela Vista"
+            alt="Maloca Vila Bar"
             className="w-12 h-12 md:w-16 md:h-16 object-contain"
           />
         </motion.a>
