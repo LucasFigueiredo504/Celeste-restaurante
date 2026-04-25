@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { InfoItem } from "../types/types";
 import { EtiquetaLabel, Reveal } from "../App";
+import { contacts } from "../lib/consts";
 
 const INFO_ITEMS: InfoItem[] = [
   {
@@ -11,12 +12,12 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <Phone size={16} strokeWidth={1.5} />,
     label: "WhatsApp — Rodrigo Moraes",
-    detail: "(91) 9 0000-0000\nReservas e Informações",
+    detail: `${contacts.phone}\nReservas e Informações`,
   },
   {
     icon: <Mail size={16} strokeWidth={1.5} />,
     label: "E-mail",
-    detail: "malocavilabar@email.com.br",
+    detail: contacts.email,
   },
   {
     icon: <MapPin size={16} strokeWidth={1.5} />,

@@ -4,6 +4,7 @@ import logo from "../assets/m_logo.png";
 import { motion } from "motion/react";
 import { useRef } from "react";
 import { useInView } from "motion/react";
+import { contacts } from "../lib/consts";
 
 export interface FooterCol {
   title: string;
@@ -23,14 +24,14 @@ const FOOTER_COLS: FooterCol[] = [
   {
     title: "Contato",
     links: [
-      { title: "WhatsApp", link: "https://wa.me/91900000000" },
+      { title: "WhatsApp", link: `https://wa.me/${contacts.wpp}` },
       {
         title: "Instagram",
-        link: "https://www.instagram.com",
+        link: contacts.instagram,
       },
       {
         title: "Facebook",
-        link: "https://www.facebook.com",
+        link: contacts.facebook,
       },
     ],
   },
@@ -143,11 +144,11 @@ export function Footer() {
               <div className="flex gap-4 justify-center flex-1">
                 {[
                   {
-                    link: "https://www.instagram.com",
+                    link: contacts.instagram,
                     icon: <Instagram size={14} />,
                   },
                   {
-                    link: "https://www.facebook.com",
+                    link: contacts.facebook,
                     icon: <Facebook size={14} />,
                   },
                 ].map((item, i) => (
@@ -172,7 +173,7 @@ export function Footer() {
               >
                 Desenvolvido por{" "}
                 <a
-                  href="https://next-frontend-portifolio.vercel.app/"
+                  href={contacts.portfolio}
                   target="_blank"
                   rel="noreferrer"
                   className="underline hover:text-green-light duration-300"
