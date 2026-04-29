@@ -4,7 +4,7 @@ import local_2 from "../assets/local_2.webp";
 import local_3 from "../assets/local_4.webp";
 import local_4 from "../assets/local_4.webp";
 import food from "../assets/food.jpg";
-import { Waves, Trees, PartyPopper, Sun, Beef } from "lucide-react";
+import { Waves, Trees, PartyPopper, Beef } from "lucide-react";
 import { motion } from "motion/react";
 
 const GALLERY = [
