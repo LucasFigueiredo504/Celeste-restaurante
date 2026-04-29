@@ -44,7 +44,7 @@ export function Navbar() {
         >
           <img
             src={logo}
-            alt="Maloca Vila Bar"
+            alt="Mirante Gastropub"
             className="w-12 h-12 md:w-16 md:h-16 object-contain"
           />
         </motion.a>

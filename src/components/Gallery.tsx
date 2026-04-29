@@ -1,8 +1,8 @@
 import { DividerEdge, EtiquetaLabel, Reveal } from "../App";
 import local_1 from "../assets/local_1.jpg";
-import local_2 from "../assets/local_2.jpg";
-import local_3 from "../assets/local_3.jpg";
-import local_4 from "../assets/local_4.jpg";
+import local_2 from "../assets/local_2.webp";
+import local_3 from "../assets/local_4.webp";
+import local_4 from "../assets/local_4.webp";
 import food from "../assets/food.jpg";
 import { Waves, Trees, PartyPopper, Sun } from "lucide-react";
 import { motion } from "motion/react";
@@ -18,7 +18,7 @@ const GALLERY = [
 const DESTAQUES = [
   {
     icon: <Waves size={15} strokeWidth={1.5} />,
-    text: "Vista privilegiada para o mar",
+    text: "Vista privilegiada para o rio",
   },
   {
     icon: <Sun size={15} strokeWidth={1.5} />,
@@ -127,7 +127,7 @@ export function Gallery() {
                       className="flex items-start gap-4 px-5 py-4 rounded-sm"
                       style={{
                         background:
-                          "color-mix(in srgb, var(--color-brand-dark) 12%, transparent)",
+                          "color-mix(in srgb, var(--color-dark) 12%, transparent)",
                         border:
                           "1px solid color-mix(in srgb, var(--color-brand-dark) 40%, transparent)",
                         borderLeft: "3px solid var(--color-accent)",

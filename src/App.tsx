@@ -9,6 +9,7 @@ import { About } from "./components/About";
 import { Gallery } from "./components/Gallery";
 import { Testimonials } from "./components/Testimonials";
 import { Navbar } from "./components/Navbar";
+import { DeliveryCTA } from "./components/DeliveryCTA";
 
 /* ─── Google Fonts ─────────────────────────────────── */
 const fontLink = document.createElement("link");
@@ -53,7 +54,7 @@ export function EtiquetaLabel({
       <div className={`h-px w-6 opacity-70 ${dark ? "bg-gold" : "bg-gold"}`} />
       <span
         className={`font-condensed text-xs font-semibold uppercase tracking-[.28em] ${
-          dark ? "text-gold" : "text-gold-lt"
+          dark ? "text-brand-mid" : "text-brand-mid"
         }`}
       >
         {children}
@@ -106,6 +107,7 @@ export default function App() {
       <Hero />
       <About />
       <Gallery />
+      <DeliveryCTA />
       <Testimonials />
       <Info />
       <Footer />

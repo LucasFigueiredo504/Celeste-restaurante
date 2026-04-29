@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { useState } from "react";
-import { DividerEdge, EtiquetaLabel, Reveal } from "../App";
+import { EtiquetaLabel, Reveal } from "../App";
 import { motion, AnimatePresence } from "motion/react";
-import pattern from "../assets/pattern.svg";
+import pattern from "../assets/patters_2.svg";
 import type { Testimonial } from "../types/types";
 
 const TESTIMONIALS: Testimonial[] = [
@@ -10,10 +10,10 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Jacqueline Ramos",
     initials: "JR",
     stars: 5,
-    text: "Lugar aconchegante com uma vista maravilhosa pro mar e um belo pôr do sol.",
+    text: "Lugar aconchegante com uma vista maravilhosa pro rio e um belo pôr do sol.",
   },
   {
-    name: "Anderlei C. Vilhena",
+    name: "Anderlei Vilhena",
     initials: "AV",
     stars: 5,
     text: "Duas postagens distintas: o nascer e o pôr do sol. O que as duas têm em comum? São igualmente lindas. Amo esse lugar. ♥",
@@ -22,7 +22,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Marcos Lima",
     initials: "ML",
     stars: 5,
-    text: "Um lugar muito bonito e agradável, localizada na beira do mar, uma vista perfeita para o mar.",
+    text: "Um lugar muito bonito e agradável, localizada na beira do rio, uma vista perfeita para o rio.",
   },
   {
     name: "Aurora Lays",
@@ -54,8 +54,6 @@ export function Testimonials() {
 
   return (
     <>
-      <DividerEdge topColor="var(--color-black)" botColor="var(--color-dark)" />
-
       <section
         id="avaliações"
         className="relative overflow-hidden px-6 py-20 md:px-12 md:py-32 bg-dark"
@@ -102,7 +100,7 @@ export function Testimonials() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: i * 0.07 }}
-                  className="flex flex-col gap-5 relative rounded p-8 bg-brand-dark"
+                  className="flex flex-col gap-5 relative rounded p-8 bg-dark"
                   style={{
                     border:
                       "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)",

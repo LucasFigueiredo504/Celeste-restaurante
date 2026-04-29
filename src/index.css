@@ -4,27 +4,27 @@
 /* ── Design Tokens (SOURCE OF TRUTH) ───────────────── */
 :root {
   /* Backgrounds */
-  --color-black: #0b0f0e;
-  --color-dark: #121918;
-  --color-dark-mid: #182320;
+  --color-black: #0d0b08;
+  --color-dark: #131009;
+  --color-dark-mid: #1a1a1a;
 
-  /* Brand */
-  --color-brand-dark: #2a3532;
-  --color-brand-mid: #22a79d;
-  --color-brand-light: #7adbd2;
+  /* Brand — Yellow scale */
+  --color-brand-dark: #a07d00;
+  --color-brand-mid: #c9a000;
+  --color-brand-light: #f5c200;
 
   /* Accent */
-  --color-accent: #ca7b26;
-  --color-accent-lt: #faefcc;
+  --color-accent: #f5c200;
+  --color-accent-lt: #fef5c0;
 
   /* Neutrals */
   --color-white: #fdfaf2;
   --color-off-white: #f4edd8;
 
   /* Grays */
-  --color-gray-700: #25302e;
-  --color-gray-500: #6a817c;
-  --color-gray-300: #aabdb8;
+  --color-gray-700: #222222;
+  --color-gray-500: #666666;
+  --color-gray-300: #aaaaaa;
 
   /* Semantic (used in UI) */
   --color-background: var(--color-black);
@@ -38,11 +38,13 @@
   color-scheme: dark;
 }
 
-/* ── Tailwind Theme Bridge (optional but recommended) ─ */
+/* ── Tailwind Theme Bridge ────────────────────────── */
 @theme {
   --color-brand-dark: var(--color-brand-dark);
   --color-brand-mid: var(--color-brand-mid);
   --color-brand-light: var(--color-brand-light);
+  --color-dark: var(--color-dark);
+  --color-dark-mid: var(--color-dark-mid);
 
   --color-accent: var(--color-accent);
   --color-accent-lt: var(--color-accent-lt);
@@ -88,7 +90,7 @@
 
   /* Selection */
   ::selection {
-    background: var(--color-brand-light);
-    color: var(--color-accent-lt);
+    background: var(--color-accent);
+    color: var(--color-black);
   }
 }

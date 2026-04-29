@@ -7,7 +7,7 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <Clock size={16} strokeWidth={1.5} />,
     label: "Horário de Funcionamento",
-    detail: "Quinta a Domingo: 16h às 00h\nSegunda a Quarta: Fechado",
+    detail: "Segunda a Domingo: 11h às 00h",
   },
   {
     icon: <Phone size={16} strokeWidth={1.5} />,
@@ -22,13 +22,13 @@ const INFO_ITEMS: InfoItem[] = [
   {
     icon: <MapPin size={16} strokeWidth={1.5} />,
     label: "Localização",
-    detail: "Abaetetuba, Pará — Brasil\nRua Carvalho, 2020 , Algodoal",
+    detail: "Abaetetuba, Pará — Brasil\nTv. Evandro Chagas, SN - Centro",
   },
 ];
 
 export function Info() {
   return (
-    <section id="contato" className="px-6 py-20 md:px-12 md:py-32 bg-white">
+    <section id="contato" className="px-6 py-20 md:px-12 md:py-32 bg-zinc-100">
       <div className="max-w-6xl mx-auto">
         {/* HEADER */}
         <div className="text-center mb-16">
@@ -38,7 +38,7 @@ export function Info() {
 
           <Reveal delay={0.08}>
             <h2 className="font-display font-normal text-gray-700 leading-none tracking-[.05em] text-[clamp(2rem,10vw,3rem)] md:text-[clamp(2.5rem,5vw,4.5rem)]">
-              VENHA NOS <span className="text-accent">VISITAR</span>
+              VENHA NOS <span className="text-brand-mid">VISITAR</span>
             </h2>
           </Reveal>
         </div>
@@ -58,7 +58,7 @@ export function Info() {
                     borderLeft: "3px solid var(--color-accent)",
                   }}
                 >
-                  <div className="flex items-center justify-center rounded shrink-0 w-9 h-9 bg-brand-dark text-white">
+                  <div className="flex items-center justify-center rounded shrink-0 w-9 h-9 bg-dark text-white">
                     {item.icon}
                   </div>
 
@@ -86,15 +86,15 @@ export function Info() {
               }}
             >
               <iframe
-                title="Maloca Vila Bar — Abaetetuba, Pará"
-                src="https://www.google.com/maps?q=Orla%20de%20Abaetetuba&output=embed"
+                title="Mirante Gastropub — Abaetetuba, Pará"
+                src="https://www.google.com/maps?q=Mirante+GastroPub&output=embed"
                 className="w-full h-[280px] md:h-[430px] border-0 block"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
 
-              <div className="flex items-center gap-3 px-5 py-4 bg-brand-dark">
+              <div className="flex items-center gap-3 px-5 py-4 bg-dark">
                 <MapPin size={14} className="text-accent" strokeWidth={2} />
                 <span
                   className="font-condensed font-semibold uppercase tracking-[.14em] text-[.75rem]"

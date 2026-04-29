@@ -93,7 +93,7 @@ export function Footer() {
               <div>
                 <img
                   src={logo}
-                  alt="Maloca Vila Bar"
+                  alt="Mirante Gastropub"
                   className="object-contain mb-4"
                   style={{ height: 100, width: 100 }}
                 />
@@ -138,7 +138,7 @@ export function Footer() {
                 className="font-body font-light text-[.75rem]"
                 style={{ color: "rgba(245,243,238,.28)" }}
               >
-                © 2026 Maloca Vila Bar · Abaetetuba, Pará
+                © 2026 Mirante Gastropub · Abaetetuba, Pará
               </p>
 
               <div className="flex gap-4 justify-center flex-1">

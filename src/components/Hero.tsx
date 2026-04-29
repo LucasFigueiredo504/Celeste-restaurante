@@ -1,21 +1,33 @@
 import { DividerEdge } from "../App";
-import pattern from "../assets/pattern.svg";
+import pattern from "../assets/patters_2.svg";
+import logo_text from "../assets/logo_text.png";
 import { motion } from "motion/react";
 
 export function Hero() {
   return (
     <>
       <section className="min-h-screen flex flex-col justify-center items-center text-center relative overflow-hidden bg-black">
-        {/* GRADIENT */}
+        {/* GRADIENT — warm black with a subtle gold glow at center */}
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(to bottom, color-mix(in srgb, var(--color-dark) 95%, transparent) 0%, color-mix(in srgb, var(--color-brand-dark) 60%, transparent) 50%, color-mix(in srgb, var(--color-brand-dark) 94%, transparent) 100%)",
+            background: `
+              radial-gradient(ellipse 80% 60% at 50% 50%,
+                rgba(197, 153, 40, 0.13) 0%,
+                transparent 70%
+              ),
+              linear-gradient(to bottom,
+                #0d0b08 0%,
+                #131009 50%,
+                #0d0b08 100%
+              )
+            `,
           }}
         />
+
+        {/* PATTERN OVERLAY */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.05]"
+          className="absolute inset-0 pointer-events-none opacity-[0.04]"
           style={{
             backgroundImage: `url(${pattern})`,
             backgroundRepeat: "repeat",
@@ -30,44 +42,40 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="inline-flex items-center gap-3 mb-10 px-6 py-2 border border-accent"
+            className="inline-flex items-center gap-3 mb-10 px-6 py-2"
+            style={{ border: "1px solid rgba(197,153,40,0.5)" }}
           >
-            <div className="h-px w-7 bg-accent" />
-            <span className="font-condensed uppercase text-[0.6rem] md:text-[0.68rem] tracking-[.22em] text-accent-lt">
+            <div
+              className="h-px w-7"
+              style={{ background: "rgba(197,153,40,0.7)" }}
+            />
+            <span
+              className="font-condensed uppercase text-[0.6rem] md:text-[0.68rem] tracking-[.22em]"
+              style={{ color: "#fef5c0" }}
+            >
               Bar &amp; Eventos — Abaetetuba, Pará
             </span>
-            <div className="h-px w-7 bg-accent" />
+            <div
+              className="h-px w-7"
+              style={{ background: "rgba(197,153,40,0.7)" }}
+            />
           </motion.div>
 
-          {/* TITLE */}
-          <motion.h1
+          {/* LOGO IMAGE */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
             className="flex flex-col items-center"
           >
-            {/* MALOCA */}
-            <div
-              className="font-display text-white text-[clamp(5.5rem,26vw,7rem)] md:text-[clamp(6rem,14vw,11rem)]"
-              style={{ lineHeight: 1 }}
-            >
-              MALOCA
-            </div>
-
-            {/* ACCENT LINE */}
-            <div
-              className="w-full h-px"
-              style={{
-                background:
-                  "linear-gradient(to right, transparent, var(--color-accent) 30%, var(--color-accent) 70%, transparent)",
-              }}
+            <img
+              src={logo_text}
+              alt="Mirante Gastropub"
+              className="w-[clamp(18rem,80vw,36rem)] md:w-[clamp(20rem,40vw,42rem)]"
             />
-
-            <div className="font-display text-accent tracking-[.25em] text-[clamp(2rem,10vw,2.8rem)] md:text-[clamp(2rem,4vw,3rem)]">
-              VILA BAR
-            </div>
-          </motion.h1>
+          </motion.div>
         </div>
+
         <div className="absolute -bottom-5 left-0 h-10 w-full">
           <DividerEdge topColor="var(--color-white)" botColor="" flip />
         </div>
