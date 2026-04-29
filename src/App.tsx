@@ -1,6 +1,3 @@
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
-
 import divider from "./assets/divider.svg";
 import { Footer } from "./components/Footer";
 import { Info } from "./components/Info";
@@ -17,29 +14,6 @@ fontLink.rel = "stylesheet";
 fontLink.href =
   "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&display=swap";
 document.head.appendChild(fontLink);
-
-/* ─── Types ─────────────────────────────────────────── */
-interface RevealProps {
-  children: React.ReactNode;
-  delay?: number;
-  y?: number;
-}
-
-/* ─── Reveal ────────────────────────────────────────── */
-export function Reveal({ children, delay = 0, y = 20 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.25, 0.8, 0.35, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 /* ─── EtiquetaLabel ─────────────────────────────────── */
 export function EtiquetaLabel({

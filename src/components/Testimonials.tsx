@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { useState } from "react";
-import { EtiquetaLabel, Reveal } from "../App";
+import { EtiquetaLabel } from "../App";
 import { motion, AnimatePresence } from "motion/react";
 import pattern from "../assets/patters_2.svg";
 import type { Testimonial } from "../types/types";
@@ -71,17 +71,26 @@ export function Testimonials() {
         <div className="max-w-6xl mx-auto relative">
           {/* HEADER */}
           <div className="text-center mb-12 md:mb-20">
-            <Reveal>
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+            >
               <EtiquetaLabel>Avaliações</EtiquetaLabel>
-            </Reveal>
+            </motion.div>
 
-            <Reveal delay={0.08}>
-              <h2 className="font-display font-normal text-white leading-none tracking-[.06em] text-[clamp(2.5rem,10vw,4rem)] md:text-[clamp(3rem,6vw,5.5rem)]">
-                O QUE DIZEM
-                <br />
-                <span className="text-accent">NOSSOS CLIENTES</span>
-              </h2>
-            </Reveal>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="font-display font-normal text-white leading-none tracking-[.06em] text-[clamp(2.5rem,10vw,4rem)] md:text-[clamp(3rem,6vw,5.5rem)]"
+            >
+              O QUE DIZEM
+              <br />
+              <span className="text-accent">NOSSOS CLIENTES</span>
+            </motion.h2>
           </div>
 
           {/* CARDS */}
