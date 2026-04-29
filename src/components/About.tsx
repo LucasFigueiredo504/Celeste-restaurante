@@ -97,9 +97,9 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="font-body font-light text-gray-500 mb-10 text-[.95rem] leading-[1.9] text-center md:text-left"
           >
-            Localizado às margens do rio, Mirante Gastropub é um bar e espaço de
-            eventos que combina a beleza natural da região amazônica com
-            estrutura completa para a realização dos seus eventos mais
+            Localizado às margens do rio, Mirante Gastropub é um restaurante e
+            espaço de eventos que combina a beleza natural da região amazônica
+            com estrutura completa para a realização dos seus eventos mais
             especiais.
           </motion.p>
 

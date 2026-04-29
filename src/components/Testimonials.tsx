@@ -16,7 +16,7 @@ const TESTIMONIALS: Testimonial[] = [
     name: "Anderlei Vilhena",
     initials: "AV",
     stars: 5,
-    text: "Duas postagens distintas: o nascer e o pôr do sol. O que as duas têm em comum? São igualmente lindas. Amo esse lugar. ♥",
+    text: "O nascer e o pôr do sol. O que as duas têm em comum? São igualmente lindas. Amo esse lugar. ♥",
   },
   {
     name: "Marcos Lima",

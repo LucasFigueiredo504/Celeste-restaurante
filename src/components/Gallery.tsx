@@ -4,7 +4,7 @@ import local_2 from "../assets/local_2.webp";
 import local_3 from "../assets/local_4.webp";
 import local_4 from "../assets/local_4.webp";
 import food from "../assets/food.jpg";
-import { Waves, Trees, PartyPopper, Sun } from "lucide-react";
+import { Waves, Trees, PartyPopper, Sun, Beef } from "lucide-react";
 import { motion } from "motion/react";
 
 const GALLERY = [
@@ -17,17 +17,18 @@ const GALLERY = [
 
 const DESTAQUES = [
   {
-    icon: <Waves size={15} strokeWidth={1.5} />,
-    text: "Vista privilegiada para o rio",
-  },
-  {
-    icon: <Sun size={15} strokeWidth={1.5} />,
-    text: "Pôr do sol inesquecível",
-  },
-  {
     icon: <Trees size={15} strokeWidth={1.5} />,
     text: "Ambiente aberto e arejado",
   },
+  {
+    icon: <Beef size={15} strokeWidth={1.5} />,
+    text: "Self service",
+  },
+  {
+    icon: <Waves size={15} strokeWidth={1.5} />,
+    text: "Vista privilegiada para o rio",
+  },
+
   {
     icon: <PartyPopper size={15} strokeWidth={1.5} />,
     text: "Estrutura completa para eventos",
