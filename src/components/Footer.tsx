@@ -1,190 +1,70 @@
-import { Facebook, Instagram } from "lucide-react";
-import divider from "../assets/divider.svg";
-import logo from "../assets/m_logo.png";
 import { motion } from "motion/react";
-import { useRef } from "react";
-import { useInView } from "motion/react";
-import { contacts } from "../lib/consts";
-
-export interface FooterCol {
-  title: string;
-  links: { title: string; link: string }[];
-}
-
-const FOOTER_COLS: FooterCol[] = [
-  {
-    title: "Navegação",
-    links: [
-      { title: "Sobre", link: "/#sobre" },
-      { title: "Galeria", link: "/#galeria" },
-      { title: "Avaliações", link: "/#avaliações" },
-      { title: "Contato", link: "/#contato" },
-    ],
-  },
-  {
-    title: "Contato",
-    links: [
-      { title: "WhatsApp", link: `https://wa.me/${contacts.wpp}` },
-      {
-        title: "Instagram",
-        link: contacts.instagram,
-      },
-      {
-        title: "Facebook",
-        link: contacts.facebook,
-      },
-    ],
-  },
-];
-
-function FooterReveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay, ease: [0.25, 0.8, 0.35, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <>
-      <div className="w-full h-5 relative bg-white">
-        <div
-          className="absolute bottom-0 left-0 w-full h-full bg-black"
-          style={{
-            WebkitMaskImage: `url(${divider})`,
-            WebkitMaskRepeat: "repeat-x",
-            WebkitMaskSize: "auto 100%",
-            WebkitMaskPosition: "bottom center",
-            maskImage: `url(${divider})`,
-            maskRepeat: "repeat-x",
-            maskSize: "auto 100%",
-            maskPosition: "bottom center",
-            transform: "scaleY(-1)",
-          }}
-        />
-      </div>
+    <footer
+      className="relative overflow-hidden"
+      style={{ background: "var(--color-black)" }}
+    >
+      {/* Top border accent */}
+      <div
+        className="h-px w-full"
+        style={{
+          background:
+            "linear-gradient(to right, transparent, var(--color-brand-dark), transparent)",
+        }}
+      />
 
-      <footer className="bg-black px-6 py-12 md:px-12 md:py-16 pb-8">
-        <div className="max-w-6xl mx-auto">
-          {/* GRID */}
+      <div className="max-w-6xl mx-auto px-6 md:px-16 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Ornament + name */}
+        <motion.div
+          className="flex items-center gap-4"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <div
-            className="mb-12 pb-12 border-b grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16"
-            style={{ borderColor: "rgba(245,243,238,.08)" }}
+            className="w-6 h-px"
+            style={{ background: "var(--color-brand-dark)" }}
+          />
+          <p
+            className="font-display uppercase tracking-[.3em] text-xs"
+            style={{
+              color: "var(--color-brand-light)",
+              fontFamily: "var(--font-display)",
+            }}
           >
-            {/* LOGO + TEXT — spans 2 cols so nav cols sit aligned to the right */}
-            <FooterReveal delay={0} className="lg:col-span-2">
-              <div>
-                <img
-                  src={logo}
-                  alt="Mirante Gastropub"
-                  className="object-contain mb-4"
-                  style={{ height: 100, width: 100 }}
-                />
-                <p
-                  className="font-body font-light max-w-[220px] text-[.82rem] leading-[1.8]"
-                  style={{ color: "rgba(245,243,238,.35)" }}
-                >
-                  Um lugar com alma amazônica para seus momentos especiais.
-                </p>
-              </div>
-            </FooterReveal>
+            Celeste
+          </p>
+          <div
+            className="w-6 h-px"
+            style={{ background: "var(--color-brand-dark)" }}
+          />
+        </motion.div>
 
-            {/* COLS */}
-            {FOOTER_COLS.map((col, i) => (
-              <FooterReveal key={col.title} delay={0.1 + i * 0.1}>
-                <div>
-                  <h4 className="font-condensed uppercase font-bold mb-5 text-green-light text-[.72rem] tracking-[.22em]">
-                    {col.title}
-                  </h4>
-                  <ul className="list-none p-0 m-0">
-                    {col.links.map((l) => (
-                      <li key={l.title} className="mb-3">
-                        <a
-                          href={l.link}
-                          className="font-body font-light no-underline text-[.82rem]"
-                          style={{ color: "rgba(245,243,238,.38)" }}
-                        >
-                          {l.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FooterReveal>
-            ))}
-          </div>
+        <p
+          className="text-zinc-600 text-xs"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
+          © {year} Celeste Restaurante. Todos os direitos reservados.
+        </p>
 
-          {/* BOTTOM */}
-          <FooterReveal delay={0.4}>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p
-                className="font-body font-light text-[.75rem]"
-                style={{ color: "rgba(245,243,238,.28)" }}
-              >
-                © 2026 Mirante Gastropub · Abaetetuba, Pará
-              </p>
-
-              <div className="flex gap-4 justify-center flex-1">
-                {[
-                  {
-                    link: contacts.instagram,
-                    icon: <Instagram size={14} />,
-                  },
-                  {
-                    link: contacts.facebook,
-                    icon: <Facebook size={14} />,
-                  },
-                ].map((item, i) => (
-                  <a
-                    key={i}
-                    href={item.link}
-                    target="blank"
-                    className="flex items-center justify-center w-9 h-9 rounded transition-colors duration-200 text-green-light"
-                    style={{
-                      border:
-                        "1px solid color-mix(in srgb, var(--color-green-dark) 70%, transparent)",
-                    }}
-                  >
-                    {item.icon}
-                  </a>
-                ))}
-              </div>
-
-              <p
-                className="font-body font-light text-right text-[.75rem]"
-                style={{ color: "rgba(245,243,238,.28)" }}
-              >
-                Desenvolvido por{" "}
-                <a
-                  href={contacts.portfolio}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline hover:text-green-light duration-300"
-                >
-                  Lucas Figueiredo
-                </a>
-              </p>
-            </div>
-          </FooterReveal>
-        </div>
-      </footer>
-    </>
+        <nav className="flex gap-6">
+          {["Sobre", "Galeria", "Avaliações", "Contato"].map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="font-condensed uppercase tracking-widest text-[0.65rem] text-zinc-500 hover:text-zinc-200 transition-colors"
+              style={{ fontFamily: "var(--font-condensed)" }}
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </footer>
   );
 }

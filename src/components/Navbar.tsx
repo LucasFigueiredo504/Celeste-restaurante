@@ -1,17 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import logo from "../assets/m_logo.png";
+import logo from "../assets/logo_text.png";
 
 const NAV_LINKS = ["Sobre", "Galeria", "Avaliações", "Contato"] as const;
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", fn);
+    const fn = () => {
+      const current = window.scrollY;
+      setScrolled(current > 60);
+      if (current < lastScrollY.current) {
+        setVisible(true);
+      } else if (current > 80) {
+        setVisible(false);
+        setMenuOpen(false);
+      }
+      lastScrollY.current = current;
+    };
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
@@ -19,19 +31,15 @@ export function Navbar() {
     <>
       <motion.nav
         initial={false}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center transition-all duration-300 px-6 md:px-12 py-3"
+        animate={{ y: visible ? 0 : "-120%", opacity: visible ? 1 : 0 }}
+        transition={{ duration: 0.35, ease: "easeInOut" }}
+        className="fixed top-0 left-0 right-0 z-50 flex justify-between rounded-full mx-4 mt-2 items-center transition-colors duration-300 px-6 md:px-10 py-3"
         style={{
           background:
             scrolled || menuOpen
-              ? "color-mix(in srgb, var(--color-black) 94%, transparent)"
+              ? "color-mix(in srgb, var(--color-brand-mid) 94%, transparent)"
               : "transparent",
           backdropFilter: scrolled || menuOpen ? "blur(12px)" : "none",
-          borderBottom:
-            scrolled || menuOpen
-              ? "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)"
-              : "1px solid transparent",
         }}
       >
         {/* LOGO */}
@@ -64,7 +72,7 @@ export function Navbar() {
             >
               <a
                 href={`#${item.toLowerCase()}`}
-                className="font-condensed font-semibold uppercase transition-colors duration-200 text-[0.8rem] tracking-[.18em] text-white/80 hover:text-brand-light"
+                className="font-display font-semibold uppercase transition-colors duration-200 text-[0.7rem] tracking-[.18em] text-white/80 hover:text-brand-light"
               >
                 {item}
               </a>

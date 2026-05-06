@@ -1,4 +1,3 @@
-import divider from "./assets/divider.svg";
 import { Footer } from "./components/Footer";
 import { Info } from "./components/Info";
 import { Hero } from "./components/Hero";
@@ -38,41 +37,6 @@ export function EtiquetaLabel({
   );
 }
 
-/* ─── DividerEdge ───────────────────────────────────── */
-export function DividerEdge({
-  topColor,
-  botColor,
-  flip = false,
-}: {
-  topColor: string;
-  botColor: string;
-  flip?: boolean;
-}) {
-  return (
-    <div
-      className="w-full relative"
-      style={{ height: 20, background: botColor }}
-    >
-      <div
-        className="absolute inset-0 w-full h-full"
-        style={{
-          background: topColor,
-          WebkitMaskImage: `url(${divider})`,
-          WebkitMaskRepeat: "repeat-x",
-          WebkitMaskSize: "auto 100%",
-          WebkitMaskPosition: "center",
-          maskImage: `url(${divider})`,
-          maskRepeat: "repeat-x",
-          maskSize: "auto 100%",
-          maskPosition: "center",
-          transform: flip ? "scaleY(-1)" : "none",
-          transformOrigin: "center",
-        }}
-      />
-    </div>
-  );
-}
-
 /* ─── App ───────────────────────────────────────────── */
 export default function App() {
   return (
@@ -81,7 +45,7 @@ export default function App() {
       <Hero />
       <About />
       <Gallery />
-      <DeliveryCTA />
+
       <Testimonials />
       <Info />
       <Footer />

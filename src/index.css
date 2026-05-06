@@ -1,37 +1,40 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&family=Cinzel:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 /* ── Design Tokens (SOURCE OF TRUTH) ───────────────── */
 :root {
   /* Backgrounds */
-  --color-black: #0d0b08;
-  --color-dark: #131009;
-  --color-dark-mid: #1a1a1a;
+  --color-black: #080f14;
+  --color-dark: #0d3347;
+  --color-dark-mid: #1a4560;
 
-  /* Brand — Yellow scale */
-  --color-brand-dark: #a07d00;
-  --color-brand-mid: #c9a000;
-  --color-brand-light: #f5c200;
+  /* Brand — Crimson scale */
+  --color-brand-dark: #6b0e1a;
+  --color-brand-mid: #b60000;
 
   /* Accent */
-  --color-accent: #f5c200;
-  --color-accent-lt: #fef5c0;
+  --color-accent: #a8172a;
+  --color-accent-lt: #fda172;
+
+  /* Support */
+  --color-sage: #4a6358;
+  --color-sage-lt: #7a9e8e;
 
   /* Neutrals */
-  --color-white: #fdfaf2;
-  --color-off-white: #f4edd8;
+  --color-white: #ede8d5;
+  --color-off-white: #f4f1eb;
 
-  /* Grays */
-  --color-gray-700: #222222;
-  --color-gray-500: #666666;
-  --color-gray-300: #aaaaaa;
+  /* Grays (teal-tinted to stay on-palette) */
+  --color-gray-700: #1e3a4a;
+  --color-gray-500: #4a6a7a;
+  --color-gray-300: #8aaab8;
 
-  /* Semantic (used in UI) */
-  --color-background: var(--color-black);
+  /* Semantic */
+  --color-background: var(--color-off-white);
   --color-text-base: var(--color-white);
 
   /* Typography */
-  --font-display: "Bebas Neue", "Barlow Condensed", sans-serif;
+  --font-display: "Cinzel", "Barlow Condensed", sans-serif;
   --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
   --font-body: "Barlow", sans-serif;
 
@@ -49,12 +52,16 @@
   --color-accent: var(--color-accent);
   --color-accent-lt: var(--color-accent-lt);
 
+  --color-sage: var(--color-sage);
+  --color-sage-lt: var(--color-sage-lt);
+
   --color-background: var(--color-background);
   --color-text-base: var(--color-text-base);
 
   --font-display: var(--font-display);
   --font-condensed: var(--font-condensed);
   --font-body: var(--font-body);
+  --font-serif: var(--font-serif);
 }
 
 /* ── Base / Reset ─────────────────────────────────── */
@@ -74,23 +81,8 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-dark);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-brand-mid);
-    border-radius: 3px;
-  }
-
-  /* Selection */
   ::selection {
     background: var(--color-accent);
-    color: var(--color-black);
+    color: var(--color-white);
   }
 }

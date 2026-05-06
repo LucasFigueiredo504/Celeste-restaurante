@@ -1,4 +1,4 @@
-import { DividerEdge, EtiquetaLabel } from "../App";
+import { EtiquetaLabel } from "../App";
 import { ShoppingBag, ArrowUpRight } from "lucide-react";
 import food from "../assets/food_2.png";
 import food_2 from "../assets/food_3.jpg";
@@ -9,11 +9,6 @@ const DELIVERY_URL = "https://pigz.com.br/mirantegastropub";
 export function DeliveryCTA() {
   return (
     <>
-      <DividerEdge
-        topColor="var(--color-black)"
-        botColor="var(--color-white)"
-      />
-
       <section className="relative overflow-hidden bg-white px-6 py-20 md:px-12 md:py-28">
         <div className="max-w-6xl mx-auto relative">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -178,8 +173,6 @@ export function DeliveryCTA() {
           </div>
         </div>
       </section>
-
-      <DividerEdge topColor="var(--color-white)" botColor="var(--color-dark)" />
     </>
   );
 }

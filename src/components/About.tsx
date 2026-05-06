@@ -1,127 +1,168 @@
-import { EtiquetaLabel } from "../App";
-import food from "../assets/food.jpg";
-import drinks from "../assets/drink.jpg";
 import { motion } from "motion/react";
+
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" } as const,
+  transition: { duration: 1, delay, ease: [0.16, 1, 0.3, 1] as const },
+});
 
 export function About() {
   return (
     <section
       id="sobre"
-      className="mx-auto px-6 py-20 md:px-12 md:py-32 bg-zinc-100"
+      className="py-32 md:py-44 overflow-hidden bg-background"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
-        {/* DESKTOP IMAGE COLLAGE */}
-        <div className="hidden md:block">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="relative h-[520px]"
-          >
-            <img
-              src={food}
-              className="absolute top-0 left-0 w-[72%] h-[75%] object-cover rounded-lg border-2 border-[var(--color-off-white)]"
-            />
+      <div className="max-w-6xl mx-auto px-6 md:px-16">
+        <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+          {/* Left */}
+          <div>
+            <motion.h2
+              {...rise(0.1)}
+              style={{
+                fontFamily: "var(--font-display)",
+                color: "var(--color-dark)",
+                fontWeight: 300,
+                lineHeight: 1.1,
+                fontSize: "clamp(2.8rem, 5vw, 4.2rem)",
+                letterSpacing: "-0.01em",
+              }}
+              className="mb-8"
+            >
+              Uma cozinha{" "}
+              <em
+                style={{ color: "var(--color-brand-mid)", fontStyle: "italic" }}
+              >
+                nascida
+              </em>
+              <br />
+              do Pará
+            </motion.h2>
 
-            <img
-              src={drinks}
-              className="absolute bottom-0 right-0 w-[55%] h-[50%] object-cover rounded-lg border-4 border-[var(--color-white)]"
-            />
-          </motion.div>
-        </div>
+            <motion.p
+              {...rise(0.22)}
+              style={{
+                fontFamily: "var(--font-body)",
+                color: "var(--color-dark)",
+                fontWeight: 400,
+                fontSize: "0.95rem",
+                lineHeight: 2,
+              }}
+              className="mb-5 max-w-md"
+            >
+              Fundado em 2018, o Celeste nasceu da crença de que comer bem é um
+              ato de cultura. Reunimos chefs, produtores e artistas em torno de
+              uma única ideia: que a gastronomia amazônica merece um espaço à
+              altura de sua riqueza.
+            </motion.p>
 
-        {/* TEXT */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="flex justify-center md:justify-start"
-          >
-            <EtiquetaLabel dark>Sobre Nós</EtiquetaLabel>
-          </motion.div>
+            <motion.p
+              {...rise(0.3)}
+              style={{
+                fontFamily: "var(--font-body)",
+                color: "var(--color-gray-700)",
+                fontWeight: 300,
+                fontSize: "0.875rem",
+                lineHeight: 2,
+              }}
+              className="max-w-sm"
+            >
+              Nosso espaço foi desenhado para que o tempo desacelere — do
+              primeiro drinque à última sobremesa.
+            </motion.p>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="font-display font-normal text-gray-700 leading-none mb-6 tracking-[.04em] text-center md:text-left text-[clamp(2.2rem,10vw,3.5rem)] md:text-[clamp(2.8rem,5vw,4.5rem)]"
-          >
-            UM ESPAÇO
-            <br />
-            <span className="text-brand-mid">COM ALMA</span>
-            <br />
-            AMAZÔNICA
-          </motion.h2>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center gap-4 mb-8"
-          >
-            <div className="bg-brand-dark w-[40px] h-[1px]" />
-            <div className="rounded-full bg-accent w-[7px] h-[7px]" />
-            <div className="flex-1 h-[1px] bg-[color-mix(in_srgb,var(--color-brand-dark)_30%,transparent)]" />
-          </motion.div>
-
-          {/* MOBILE IMAGES */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.12 }}
-            className="md:hidden mb-8"
-          >
-            <div className="relative w-full h-[220px] sm:h-[270px] rounded-md overflow-hidden">
-              <img src={food} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-            </div>
-
-            <div className="relative w-4/5 mx-auto -mt-10 rounded-md overflow-hidden shadow-xl border-[3px] border-[var(--color-white)]">
+          {/* Right */}
+          <div className="relative flex flex-col gap-4">
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 1.1,
+                delay: 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{
+                borderRadius: "2rem",
+                overflow: "hidden",
+                aspectRatio: "3/2",
+              }}
+            >
               <img
-                src={drinks}
-                className="w-full h-[180px] sm:h-[160px] object-cover"
+                src="https://picsum.photos/seed/celeste-ab1/720/480"
+                alt="Ambiente Celeste"
+                className="w-full h-full object-cover"
               />
-            </div>
-          </motion.div>
+            </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-body font-light text-gray-500 mb-10 text-[.95rem] leading-[1.9] text-center md:text-left"
-          >
-            Experiência gastronômica para toda a família em espaço com Park
-            kids, Buffet variado, paisagem privilegiada à beira-rio, música ao
-            vivo, aquele chopp gelado, Hamburguer e Petiscos da hora.
-          </motion.p>
+            <div className="grid grid-cols-2 gap-4">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.28,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{
+                  borderRadius: "1.5rem",
+                  overflow: "hidden",
+                  aspectRatio: "1/1",
+                }}
+              >
+                <img
+                  src="https://picsum.photos/seed/celeste-ab2/360/360"
+                  alt="Prato do Celeste"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex items-center gap-4 rounded px-6 py-5 bg-off-white border border-[color-mix(in_srgb,var(--color-brand-dark)_20%,transparent)] border-l-[3px] border-l-[var(--color-accent)]"
-          >
-            <div className="font-display flex items-center justify-center rounded-full w-[42px] h-[42px] bg-dark text-white">
-              RM
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.38,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col justify-center px-6 py-5"
+                style={{
+                  borderRadius: "1.5rem",
+                  background: "white",
+                  border: "1px solid #e4e4e7",
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "1.05rem",
+                    fontWeight: 400,
+                    fontStyle: "italic",
+                    color: "var(--color-dark)",
+                    lineHeight: 1.5,
+                    marginBottom: 12,
+                  }}
+                >
+                  "Do campo à mesa, com intenção."
+                </p>
+                <span
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.6rem",
+                    letterSpacing: ".2em",
+                    textTransform: "uppercase",
+                    color: "var(--color-gray-700)",
+                    fontWeight: 400,
+                  }}
+                >
+                  Chef Celeste
+                </span>
+              </motion.div>
             </div>
-
-            <div>
-              <strong className="block uppercase text-gray-700 text-[.9rem]">
-                Rodrigo Moura
-              </strong>
-              <span className="text-xs text-brand-mid">
-                Gerência · Mirante Gastropub
-              </span>
-            </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

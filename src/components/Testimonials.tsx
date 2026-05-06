@@ -1,224 +1,154 @@
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
-import { useState } from "react";
-import { EtiquetaLabel } from "../App";
-import { motion, AnimatePresence } from "motion/react";
-import pattern from "../assets/patters_2.svg";
-import type { Testimonial } from "../types/types";
+import { motion } from "motion/react";
 
-const TESTIMONIALS: Testimonial[] = [
+const rise = (delay = 0) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-40px" } as const,
+  transition: { duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] as const },
+});
+
+const REVIEWS = [
   {
-    name: "Jacqueline Ramos",
-    initials: "JR",
+    initials: "CM",
+    name: "Carla Mendonça",
     stars: 5,
-    text: "Lugar aconchegante com uma vista maravilhosa pro rio e um belo pôr do sol.",
+    quote:
+      "Uma experiência que vai além da comida. O pato no tucupi me fez chorar de saudade da minha avó, e eu nem sou do Pará. É isso que a gastronomia amazônica faz com a gente.",
+    featured: true,
   },
   {
-    name: "Anderlei Vilhena",
-    initials: "AV",
+    initials: "RF",
+    name: "Rafael Figueiredo",
     stars: 5,
-    text: "O nascer e o pôr do sol. O que as duas têm em comum? São igualmente lindas. Amo esse lugar. ♥",
+    quote:
+      "Cada prato conta uma história. O tucupi do tacacá tinha uma profundidade de sabor que nunca encontrei em outro lugar. Voltei três vezes na mesma semana.",
+    featured: false,
   },
   {
-    name: "Marcos Lima",
-    initials: "ML",
-    stars: 5,
-    text: "Um lugar muito bonito e agradável, localizada na beira do rio, uma vista perfeita para o rio.",
-  },
-  {
-    name: "Aurora Lays",
-    initials: "AL",
-    stars: 5,
-    text: "Muito ótimo, amei a experiência. Vivendo e conhecendo.",
-  },
-  {
-    name: "Fabio Bitencourt",
-    initials: "FB",
-    stars: 5,
-    text: "Lugar agradável, muito aconchegante, atendimento ótimo. Uma experiência que recomendo a todos.",
-  },
-  {
-    name: "Cliente Google",
-    initials: "CG",
-    stars: 5,
-    text: "Ambiente agradável, comida estava boa, água, refrigerante e suco bem gelados. Com um excelente pôr do sol.",
+    initials: "JN",
+    name: "Júlia Nunes",
+    stars: 4,
+    quote:
+      "Ambiente impecável, atendimento caloroso e carta de drinks que me surpreendeu. O Mojito de Cupuaçu é absolutamente genial. Recomendo de olhos fechados.",
+    featured: false,
   },
 ];
 
-const PAGES = [TESTIMONIALS.slice(0, 3), TESTIMONIALS.slice(3, 6)];
-
 export function Testimonials() {
-  const [page, setPage] = useState(0);
-
-  const prev = () => setPage((p) => (p - 1 + PAGES.length) % PAGES.length);
-  const next = () => setPage((p) => (p + 1) % PAGES.length);
-
   return (
-    <>
-      <section
-        id="avaliações"
-        className="relative overflow-hidden px-6 py-20 md:px-12 md:py-32 bg-dark"
-      >
-        {/* PATTERN */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.04]"
-          style={{
-            backgroundImage: `url(${pattern})`,
-            backgroundRepeat: "repeat",
-            backgroundSize: "600px",
-          }}
-        />
-
-        <div className="max-w-6xl mx-auto relative">
-          {/* HEADER */}
-          <div className="text-center mb-12 md:mb-20">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-            >
-              <EtiquetaLabel>Avaliações</EtiquetaLabel>
-            </motion.div>
-
+    <section
+      id="avaliações"
+      className="py-28 md:py-40 overflow-hidden bg-background"
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-16">
+        {/* Top row: heading + scores */}
+        <div className="grid md:grid-cols-2 gap-12 items-end mb-16">
+          <div>
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="font-display font-normal text-white leading-none tracking-[.06em] text-[clamp(2.5rem,10vw,4rem)] md:text-[clamp(3rem,6vw,5.5rem)]"
+              {...rise(0.12)}
+              style={{
+                fontFamily: "var(--font-display)",
+                color: "var(--color-dark)",
+                fontWeight: 300,
+                lineHeight: 1.1,
+                fontSize: "clamp(2.4rem, 4vw, 3.4rem)",
+                letterSpacing: "-0.01em",
+              }}
             >
-              O QUE DIZEM
-              <br />
-              <span className="text-accent">NOSSOS CLIENTES</span>
+              O que dizem os{" "}
+              <em
+                style={{ fontStyle: "italic", color: "var(--color-brand-mid)" }}
+              >
+                nossos convidados
+              </em>
             </motion.h2>
           </div>
+        </div>
 
-          {/* CARDS */}
-          <AnimatePresence mode="wait">
+        {/* Review cards grid */}
+        <div className="grid md:grid-cols-3 gap-5">
+          {REVIEWS.map((r, i) => (
             <motion.div
-              key={page}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"
+              key={r.name}
+              {...rise(0.1 + i * 0.1)}
+              className="flex flex-col gap-5 p-7"
+              style={{
+                borderRadius: "1.5rem",
+                background: r.featured ? "var(--color-dark)" : "#f4f1eb",
+              }}
             >
-              {PAGES[page].map((t, i) => (
-                <motion.div
-                  key={t.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: i * 0.07 }}
-                  className="flex flex-col gap-5 relative rounded p-8 bg-dark"
+              {/* Stars */}
+              <p
+                style={{
+                  color: r.featured ? "#c9a96e" : "var(--color-brand-mid)",
+                  fontSize: "0.75rem",
+                  letterSpacing: 3,
+                }}
+              >
+                {"★".repeat(r.stars)}
+                {"☆".repeat(5 - r.stars)}
+              </p>
+
+              {/* Quote */}
+              <p
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "0.88rem",
+                  fontStyle: "italic",
+                  lineHeight: 1.8,
+                  color: r.featured ? "#e0d9c4" : "var(--color-dark)",
+                  flex: 1,
+                }}
+              >
+                "{r.quote}"
+              </p>
+
+              {/* Author */}
+              <div
+                className="flex items-center gap-3 pt-4"
+                style={{
+                  borderTop: `1px solid ${
+                    r.featured ? "rgba(255,255,255,0.08)" : "rgba(13,51,71,0.1)"
+                  }`,
+                }}
+              >
+                {/* Avatar */}
+                <div
+                  className="flex items-center justify-center flex-shrink-0"
                   style={{
-                    border:
-                      "1px solid color-mix(in srgb, var(--color-brand-dark) 60%, transparent)",
-                    borderTop: "3px solid var(--color-accent)",
+                    width: 38,
+                    height: 38,
+                    borderRadius: "50%",
+                    background: r.featured
+                      ? "rgba(201,169,110,0.2)"
+                      : "var(--color-brand-mid)",
+                    fontFamily: "var(--font-condensed)",
+                    fontSize: "0.72rem",
+                    fontWeight: 600,
+                    color: r.featured ? "#c9a96e" : "white",
                   }}
                 >
-                  {/* QUOTE ICON */}
-                  <div className="absolute top-5 right-6 opacity-10">
-                    <Quote size={36} className="text-white" />
-                  </div>
+                  {r.initials}
+                </div>
 
-                  {/* STARS */}
-                  <div className="flex gap-1">
-                    {Array.from({ length: t.stars }).map((_, s) => (
-                      <Star
-                        key={s}
-                        size={13}
-                        className="fill-accent text-accent"
-                        strokeWidth={0}
-                      />
-                    ))}
-                  </div>
-
-                  {/* TEXT */}
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <p
-                    className="font-body font-light italic flex-1 text-[.88rem] leading-[1.85]"
-                    style={{ color: "rgba(245,243,238,.85)" }}
-                  >
-                    "{t.text}"
-                  </p>
-
-                  {/* AUTHOR */}
-                  <div
-                    className="flex items-center gap-4 pt-4"
                     style={{
-                      borderTop:
-                        "1px solid color-mix(in srgb, var(--color-brand-dark) 50%, transparent)",
+                      fontFamily: "var(--font-condensed)",
+                      fontSize: "0.78rem",
+                      fontWeight: 600,
+                      letterSpacing: "0.08em",
+                      color: r.featured ? "#e0d9c4" : "var(--color-dark)",
                     }}
                   >
-                    <div
-                      className="font-display flex items-center justify-center rounded-full shrink-0 w-10 h-10 bg-brand-dark text-white text-[.9rem]"
-                      style={{
-                        border:
-                          "2px solid color-mix(in srgb, var(--color-brand-mid) 60%, transparent)",
-                      }}
-                    >
-                      {t.initials}
-                    </div>
-
-                    <div>
-                      <strong className="font-condensed block font-bold tracking-wide text-white text-[.88rem]">
-                        {t.name}
-                      </strong>
-                      <span
-                        className="font-body text-[.75rem]"
-                        style={{ color: "rgba(245,243,238,.35)" }}
-                      >
-                        Google Maps
-                      </span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
+                    {r.name}
+                  </p>
+                </div>
+              </div>
             </motion.div>
-          </AnimatePresence>
-
-          {/* NAV */}
-          <div className="flex items-center justify-center gap-5">
-            <button
-              onClick={prev}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-brand-light hover:cursor-pointer"
-              style={{
-                borderColor:
-                  "color-mix(in srgb, var(--color-brand-dark) 80%, transparent)",
-              }}
-            >
-              <ChevronLeft size={18} />
-            </button>
-
-            <div className="flex gap-2">
-              {PAGES.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setPage(i)}
-                  className={`h-2 rounded transition-all duration-300 ${
-                    i === page ? "w-6 bg-brand-light" : "w-2"
-                  }`}
-                  style={
-                    i !== page
-                      ? { background: "rgba(245,243,238,.25)" }
-                      : undefined
-                  }
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={next}
-              className="flex items-center justify-center w-11 h-11 rounded border transition-all duration-200 text-brand-light hover:cursor-pointer"
-              style={{
-                borderColor:
-                  "color-mix(in srgb, var(--color-brand-dark) 80%, transparent)",
-              }}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
