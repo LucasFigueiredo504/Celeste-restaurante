@@ -1,6 +1,6 @@
 import logo_text from "../assets/logo_text.png";
 import bg from "../assets/bg_celest.jpg";
-import sun from "../assets/sun_white.svg";
+import sun from "../assets/sun.svg";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
@@ -54,7 +54,7 @@ export function Hero() {
         src={sun}
         alt=""
         aria-hidden
-        className="absolute -bottom-80 -left-80 w-[800px] pointer-events-none opacity-40"
+        className="absolute -bottom-80 -left-80 w-[800px] pointer-events-none opacity-60"
       />
 
       {/* ── MAIN CONTENT ────────────────────────────────── */}

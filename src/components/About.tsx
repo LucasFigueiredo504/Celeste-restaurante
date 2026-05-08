@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { CalendarDays } from "lucide-react";
 import l_1 from "../assets/l_1.jpg";
 import l_2 from "../assets/l_2.jpg";
 import l_3 from "../assets/l_3.jpg";
@@ -65,6 +66,23 @@ export function About() {
               Nosso espaço foi desenhado para que o tempo desacelere, do
               primeiro drinque à última sobremesa.
             </motion.p>
+
+            <motion.a
+              {...rise(0.4)}
+              href="https://wa.me/55SEUNUMERO?text=Olá!%20Gostaria%20de%20fazer%20uma%20reserva%20no%20Celeste."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 mt-10 px-8 py-4 rounded-full text-[0.9rem] tracking-wide uppercase font-medium transition-opacity duration-300 hover:opacity-80"
+              style={{
+                fontFamily: "var(--font-body)",
+                background: "var(--color-brand-mid)",
+                color: "var(--color-light)",
+                letterSpacing: "0.08em",
+              }}
+            >
+              <CalendarDays size={17} strokeWidth={1.8} />
+              Faça sua reserva
+            </motion.a>
           </div>
 
           {/* Right — asymmetric: wide top, two unequal bottoms */}
