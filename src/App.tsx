@@ -5,7 +5,6 @@ import { About } from "./components/About";
 import { Gallery } from "./components/Gallery";
 import { Testimonials } from "./components/Testimonials";
 import { Navbar } from "./components/Navbar";
-import { DeliveryCTA } from "./components/DeliveryCTA";
 
 /* ─── Google Fonts ─────────────────────────────────── */
 const fontLink = document.createElement("link");
