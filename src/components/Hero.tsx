@@ -1,12 +1,10 @@
 import logo_text from "../assets/logo_text.png";
+import bg from "../assets/bg_celest.jpg";
+import sun from "../assets/sun_white.svg";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
-const PLACE_IMAGE =
-  "https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?q=80&w=2070&auto=format&fit=crop";
-
 const GOLD = "rgba(201,169,110,1)";
-const GOLD_DIM = "rgba(201,169,110,0.35)";
 const GOLD_FAINT = "rgba(201,169,110,0.15)";
 
 export function Hero() {
@@ -33,7 +31,7 @@ export function Hero() {
         style={{ y: imageY }}
       >
         <img
-          src={PLACE_IMAGE}
+          src={bg}
           alt="Celeste o Restaurante"
           className="w-full h-full object-cover object-center"
         />
@@ -51,33 +49,19 @@ export function Hero() {
         }}
       />
 
+      {/* ── SUN ORNAMENT ───────────────────────────────── */}
+      <img
+        src={sun}
+        alt=""
+        aria-hidden
+        className="absolute -bottom-80 -left-80 w-[800px] pointer-events-none opacity-40"
+      />
+
       {/* ── MAIN CONTENT ────────────────────────────────── */}
       <motion.div
         className="relative z-10 min-h-screen flex flex-col items-center justify-center gap-7"
         style={{ y: contentY }}
       >
-        {/* Top ornament */}
-        <motion.div
-          className="flex items-center gap-4"
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.5 }}
-        >
-          <div
-            className="w-12 h-px"
-            style={{
-              background: `linear-gradient(to right, transparent, ${GOLD_DIM})`,
-            }}
-          />
-          <div className="w-1 h-1 rotate-45" style={{ background: GOLD_DIM }} />
-          <div
-            className="w-12 h-px"
-            style={{
-              background: `linear-gradient(to left, transparent, ${GOLD_DIM})`,
-            }}
-          />
-        </motion.div>
-
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0 }}

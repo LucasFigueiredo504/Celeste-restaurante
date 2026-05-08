@@ -1,4 +1,7 @@
 import { motion } from "motion/react";
+import l_1 from "../assets/l_1.jpg";
+import l_2 from "../assets/l_2.jpg";
+import l_3 from "../assets/l_3.jpg";
 
 const rise = (delay = 0) => ({
   initial: { opacity: 0, y: 30 },
@@ -19,19 +22,17 @@ export function About() {
           <div>
             <motion.h2
               {...rise(0.1)}
+              className="mb-8 font-light leading-[1.1] tracking-[-0.01em]"
               style={{
                 fontFamily: "var(--font-display)",
                 color: "var(--color-dark)",
-                fontWeight: 300,
-                lineHeight: 1.1,
-                fontSize: "clamp(2.8rem, 5vw, 4.2rem)",
-                letterSpacing: "-0.01em",
+                fontSize: "clamp(2.4rem, 4vw, 3.4rem)",
               }}
-              className="mb-8"
             >
               Uma cozinha{" "}
               <em
-                style={{ color: "var(--color-brand-mid)", fontStyle: "italic" }}
+                className="italic"
+                style={{ color: "var(--color-brand-mid)" }}
               >
                 nascida
               </em>
@@ -41,14 +42,11 @@ export function About() {
 
             <motion.p
               {...rise(0.22)}
+              className="mb-5 max-w-md text-[1rem] leading-[2] font-normal"
               style={{
                 fontFamily: "var(--font-body)",
                 color: "var(--color-dark)",
-                fontWeight: 400,
-                fontSize: "0.95rem",
-                lineHeight: 2,
               }}
-              className="mb-5 max-w-md"
             >
               Fundado em 2018, o Celeste nasceu da crença de que comer bem é um
               ato de cultura. Reunimos chefs, produtores e artistas em torno de
@@ -58,45 +56,41 @@ export function About() {
 
             <motion.p
               {...rise(0.3)}
+              className="max-w-sm text-[0.95rem] leading-[2] font-light"
               style={{
                 fontFamily: "var(--font-body)",
-                color: "var(--color-gray-700)",
-                fontWeight: 300,
-                fontSize: "0.875rem",
-                lineHeight: 2,
+                color: "var(--color-gray-500)",
               }}
-              className="max-w-sm"
             >
-              Nosso espaço foi desenhado para que o tempo desacelere — do
+              Nosso espaço foi desenhado para que o tempo desacelere, do
               primeiro drinque à última sobremesa.
             </motion.p>
           </div>
 
-          {/* Right */}
-          <div className="relative flex flex-col gap-4">
+          {/* Right — asymmetric: wide top, two unequal bottoms */}
+          <div className="flex flex-col gap-3">
+            {/* l_1 — wide landscape on top */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{
                 duration: 1.1,
                 delay: 0.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              style={{
-                borderRadius: "2rem",
-                overflow: "hidden",
-                aspectRatio: "3/2",
-              }}
+              className="rounded-[2rem] overflow-hidden group w-full"
+              style={{ height: "260px" }}
             >
               <img
-                src="https://picsum.photos/seed/celeste-ab1/720/480"
+                src={l_1}
                 alt="Ambiente Celeste"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
               />
             </motion.div>
 
-            <div className="grid grid-cols-2 gap-4">
+            {/* Bottom row: l_2 narrow + l_3 wide */}
+            <div className="grid grid-cols-[2fr_3fr] gap-3">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -106,16 +100,13 @@ export function About() {
                   delay: 0.28,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{
-                  borderRadius: "1.5rem",
-                  overflow: "hidden",
-                  aspectRatio: "1/1",
-                }}
+                className="rounded-[1.5rem] overflow-hidden group"
+                style={{ height: "300px" }}
               >
                 <img
-                  src="https://picsum.photos/seed/celeste-ab2/360/360"
+                  src={l_3}
                   alt="Prato do Celeste"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
                 />
               </motion.div>
 
@@ -128,38 +119,14 @@ export function About() {
                   delay: 0.38,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="flex flex-col justify-center px-6 py-5"
-                style={{
-                  borderRadius: "1.5rem",
-                  background: "white",
-                  border: "1px solid #e4e4e7",
-                }}
+                className="rounded-[1.5rem] overflow-hidden group"
+                style={{ height: "300px" }}
               >
-                <p
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "1.05rem",
-                    fontWeight: 400,
-                    fontStyle: "italic",
-                    color: "var(--color-dark)",
-                    lineHeight: 1.5,
-                    marginBottom: 12,
-                  }}
-                >
-                  "Do campo à mesa, com intenção."
-                </p>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.6rem",
-                    letterSpacing: ".2em",
-                    textTransform: "uppercase",
-                    color: "var(--color-gray-700)",
-                    fontWeight: 400,
-                  }}
-                >
-                  Chef Celeste
-                </span>
+                <img
+                  src={l_2}
+                  alt="Celeste"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
+                />
               </motion.div>
             </div>
           </div>

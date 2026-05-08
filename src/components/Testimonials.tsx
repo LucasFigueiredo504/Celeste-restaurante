@@ -41,48 +41,42 @@ export function Testimonials() {
       className="py-28 md:py-40 overflow-hidden bg-background"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-16">
-        {/* Top row: heading + scores */}
+        {/* Heading */}
         <div className="grid md:grid-cols-2 gap-12 items-end mb-16">
-          <div>
-            <motion.h2
-              {...rise(0.12)}
-              style={{
-                fontFamily: "var(--font-display)",
-                color: "var(--color-dark)",
-                fontWeight: 300,
-                lineHeight: 1.1,
-                fontSize: "clamp(2.4rem, 4vw, 3.4rem)",
-                letterSpacing: "-0.01em",
-              }}
-            >
-              O que dizem os{" "}
-              <em
-                style={{ fontStyle: "italic", color: "var(--color-brand-mid)" }}
-              >
-                nossos convidados
-              </em>
-            </motion.h2>
-          </div>
+          <motion.h2
+            {...rise(0.12)}
+            className="font-light leading-[1.1] tracking-[-0.01em]"
+            style={{
+              fontFamily: "var(--font-display)",
+              color: "var(--color-dark)",
+              fontSize: "clamp(2.4rem, 4vw, 3.4rem)",
+            }}
+          >
+            O que dizem os{" "}
+            <em className="italic" style={{ color: "var(--color-brand-mid)" }}>
+              nossos convidados
+            </em>
+          </motion.h2>
         </div>
 
-        {/* Review cards grid */}
+        {/* Cards */}
         <div className="grid md:grid-cols-3 gap-5">
           {REVIEWS.map((r, i) => (
             <motion.div
               key={r.name}
               {...rise(0.1 + i * 0.1)}
-              className="flex flex-col gap-5 p-7"
+              className="flex flex-col gap-5 p-7 rounded-[1.5rem] border border-zinc-300"
               style={{
-                borderRadius: "1.5rem",
-                background: r.featured ? "var(--color-dark)" : "#f4f1eb",
+                background: r.featured
+                  ? "var(--color-gray-500)"
+                  : "var(--color-off-white)",
               }}
             >
               {/* Stars */}
               <p
+                className="text-[0.75rem] tracking-[3px]"
                 style={{
-                  color: r.featured ? "#c9a96e" : "var(--color-brand-mid)",
-                  fontSize: "0.75rem",
-                  letterSpacing: 3,
+                  color: r.featured ? "#fff" : "var(--color-brand-mid)",
                 }}
               >
                 {"★".repeat(r.stars)}
@@ -91,13 +85,10 @@ export function Testimonials() {
 
               {/* Quote */}
               <p
+                className="italic text-[0.88rem] leading-[1.8] flex-1"
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: "0.88rem",
-                  fontStyle: "italic",
-                  lineHeight: 1.8,
-                  color: r.featured ? "#e0d9c4" : "var(--color-dark)",
-                  flex: 1,
+                  color: r.featured ? "#fff" : "var(--color-dark)",
                 }}
               >
                 "{r.quote}"
@@ -105,45 +96,35 @@ export function Testimonials() {
 
               {/* Author */}
               <div
-                className="flex items-center gap-3 pt-4"
+                className="flex items-center gap-3 pt-4 border-t"
                 style={{
-                  borderTop: `1px solid ${
-                    r.featured ? "rgba(255,255,255,0.08)" : "rgba(13,51,71,0.1)"
-                  }`,
+                  borderColor: r.featured
+                    ? "rgb(255, 224, 208)"
+                    : "rgba(42,21,0,0.15)",
                 }}
               >
-                {/* Avatar */}
                 <div
-                  className="flex items-center justify-center flex-shrink-0"
+                  className="flex items-center justify-center flex-shrink-0 w-[38px] h-[38px] rounded-full text-[0.72rem] font-semibold"
                   style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: "50%",
-                    background: r.featured
-                      ? "rgba(201,169,110,0.2)"
-                      : "var(--color-brand-mid)",
                     fontFamily: "var(--font-condensed)",
-                    fontSize: "0.72rem",
-                    fontWeight: 600,
-                    color: r.featured ? "#c9a96e" : "white",
+                    background: "var(--color-brand-mid)",
+                    color: "var(--color-off-white)",
                   }}
                 >
                   {r.initials}
                 </div>
 
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-condensed)",
-                      fontSize: "0.78rem",
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      color: r.featured ? "#e0d9c4" : "var(--color-dark)",
-                    }}
-                  >
-                    {r.name}
-                  </p>
-                </div>
+                <p
+                  className="text-[0.78rem] font-semibold tracking-[0.08em] min-w-0 flex-1"
+                  style={{
+                    fontFamily: "var(--font-condensed)",
+                    color: r.featured
+                      ? "var(--color-off-white)"
+                      : "var(--color-dark)",
+                  }}
+                >
+                  {r.name}
+                </p>
               </div>
             </motion.div>
           ))}

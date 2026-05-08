@@ -1,69 +1,152 @@
 import { motion } from "motion/react";
+import { Instagram, Facebook } from "lucide-react";
+import logo from "../assets/logo_text.png";
+
+const NAV_LINKS = ["Sobre", "Galeria", "Avaliações", "Contato"] as const;
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer
       className="relative overflow-hidden"
       style={{ background: "var(--color-black)" }}
     >
-      {/* Top border accent */}
-      <div
-        className="h-px w-full"
-        style={{
-          background:
-            "linear-gradient(to right, transparent, var(--color-brand-dark), transparent)",
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto px-6 md:px-16 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Ornament + name */}
+      <div className="max-w-6xl mx-auto px-6 md:px-16 py-20 flex flex-col items-center gap-12">
+        {/* Nav links top */}
         <motion.div
-          className="flex items-center gap-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex gap-8 md:gap-14"
         >
-          <div
-            className="w-6 h-px"
-            style={{ background: "var(--color-brand-dark)" }}
-          />
-          <p
-            className="font-display uppercase tracking-[.3em] text-xs"
-            style={{
-              color: "var(--color-brand-light)",
-              fontFamily: "var(--font-display)",
-            }}
-          >
-            Celeste
-          </p>
-          <div
-            className="w-6 h-px"
-            style={{ background: "var(--color-brand-dark)" }}
-          />
-        </motion.div>
-
-        <p
-          className="text-zinc-600 text-xs"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          © {year} Celeste Restaurante. Todos os direitos reservados.
-        </p>
-
-        <nav className="flex gap-6">
-          {["Sobre", "Galeria", "Avaliações", "Contato"].map((item) => (
+          {NAV_LINKS.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="font-condensed uppercase tracking-widest text-[0.65rem] text-zinc-500 hover:text-zinc-200 transition-colors"
-              style={{ fontFamily: "var(--font-condensed)" }}
+              className="text-[0.62rem] tracking-[.2em] uppercase transition-colors duration-200"
+              style={{
+                fontFamily: "var(--font-condensed)",
+                color: "rgba(237,232,213,0.35)",
+              }}
+              onMouseEnter={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "rgba(237,232,213,0.85)")
+              }
+              onMouseLeave={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "rgba(237,232,213,0.35)")
+              }
             >
               {item}
             </a>
           ))}
-        </nav>
+        </motion.div>
+
+        {/* Single divider line */}
+        <div
+          className="w-full h-px"
+          style={{ background: "rgba(255,255,255,0.06)" }}
+        />
+
+        {/* Big centered logo */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center gap-6"
+        >
+          <img
+            src={logo}
+            alt="Celeste"
+            className="w-[clamp(14rem,45vw,28rem)] object-contain opacity-80"
+          />
+          <p
+            className="text-[0.78rem] tracking-[0.18em] uppercase text-center"
+            style={{
+              fontFamily: "var(--font-condensed)",
+              color: "rgba(237,232,213,0.28)",
+            }}
+          >
+            Idealizado pela chef, Esther
+          </p>
+        </motion.div>
+
+        {/* Single divider line */}
+        <div
+          className="w-full h-px"
+          style={{ background: "rgba(255,255,255,0.06)" }}
+        />
+
+        {/* Bottom bar — 3 equal cols so center is truly centered */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-3 items-center w-full gap-4"
+        >
+          {/* Social icons — left */}
+          <div className="flex gap-4 justify-start">
+            {[
+              { icon: Instagram, label: "Instagram" },
+              { icon: Facebook, label: "Facebook" },
+            ].map(({ icon: Icon, label }) => (
+              <a
+                key={label}
+                href="#"
+                aria-label={label}
+                className="transition-colors duration-200"
+                style={{ color: "rgba(237,232,213,0.28)" }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color =
+                    "var(--color-accent-lt)")
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color =
+                    "rgba(237,232,213,0.28)")
+                }
+              >
+                <Icon size={16} />
+              </a>
+            ))}
+          </div>
+
+          {/* Copyright — center */}
+          <p
+            className="text-[0.55rem] tracking-[0.16em] uppercase text-center"
+            style={{
+              fontFamily: "var(--font-condensed)",
+              color: "rgba(237,232,213,0.16)",
+            }}
+          >
+            © {new Date().getFullYear()} Celeste o Restaurante
+          </p>
+
+          {/* Dev credit — right */}
+          <div className="flex justify-end">
+            <a
+              href="https://next-frontend-portifolio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[0.55rem] tracking-[0.14em] uppercase transition-colors duration-200"
+              style={{
+                fontFamily: "var(--font-condensed)",
+                color: "rgba(237,232,213,0.16)",
+              }}
+              onMouseEnter={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "rgba(237,232,213,0.45)")
+              }
+              onMouseLeave={(e) =>
+                ((e.currentTarget as HTMLElement).style.color =
+                  "rgba(237,232,213,0.16)")
+              }
+            >
+              Desenvolvido por Lucas Figueiredo
+            </a>
+          </div>
+        </motion.div>
       </div>
     </footer>
   );

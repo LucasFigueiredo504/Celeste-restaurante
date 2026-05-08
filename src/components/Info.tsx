@@ -68,11 +68,11 @@ export function Info() {
               letterSpacing: "-0.01em",
             }}
           >
-            Venha nos{" "}
+            Onde nos{" "}
             <em
               style={{ fontStyle: "italic", color: "var(--color-accent-lt)" }}
             >
-              visitar
+              encontrar
             </em>
           </motion.h2>
 

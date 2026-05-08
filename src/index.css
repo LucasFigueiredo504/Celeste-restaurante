@@ -1,12 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&family=Cinzel:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Barlow:wght@300;400;500&family=Cinzel:wght@400;500;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap");
 @import "tailwindcss";
-
-/* ── Design Tokens (SOURCE OF TRUTH) ───────────────── */
 :root {
   /* Backgrounds */
-  --color-black: #080f14;
-  --color-dark: #0d3347;
-  --color-dark-mid: #1a4560;
+  --color-black: #0f0a06;
+  --color-dark: #2a1500;
+  --color-dark-mid: #3d2008;
 
   /* Brand — Crimson scale */
   --color-brand-dark: #6b0e1a;
@@ -17,17 +15,17 @@
   --color-accent-lt: #fda172;
 
   /* Support */
-  --color-sage: #4a6358;
-  --color-sage-lt: #7a9e8e;
+  --color-sage: #6b5a3e;
+  --color-sage-lt: #9e8a63;
 
   /* Neutrals */
   --color-white: #ede8d5;
   --color-off-white: #f4f1eb;
 
-  /* Grays (teal-tinted to stay on-palette) */
-  --color-gray-700: #1e3a4a;
-  --color-gray-500: #4a6a7a;
-  --color-gray-300: #8aaab8;
+  /* Grays (warm amber-tinted to stay on-palette) */
+  --color-gray-700: #2e1f0e;
+  --color-gray-500: #7a5c3a;
+  --color-gray-300: #b89a74;
 
   /* Semantic */
   --color-background: var(--color-off-white);
@@ -36,7 +34,7 @@
   /* Typography */
   --font-display: "Cinzel", "Barlow Condensed", sans-serif;
   --font-condensed: "Barlow Condensed", "Oswald", sans-serif;
-  --font-body: "Barlow", sans-serif;
+  --font-body: "Crimson Pro", "Barlow", serif;
 
   color-scheme: dark;
 }

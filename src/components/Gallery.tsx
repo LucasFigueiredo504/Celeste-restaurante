@@ -35,45 +35,16 @@ const PLATES = [
 
 function PlateCard({ plate }: { plate: (typeof PLATES)[number] }) {
   return (
-    <div
-      className="relative overflow-hidden flex-shrink-0"
-      style={{
-        width: "280px",
-        height: "380px",
-        borderRadius: "1.25rem",
-        marginRight: "12px",
-      }}
-    >
+    <div className="relative overflow-hidden flex-shrink-0 w-[280px] h-[380px] rounded-[1.25rem] mr-3 group">
       <img
         src={plate.img}
         alt={plate.name}
-        className="w-full h-full object-cover"
-        style={{ transition: "transform 0.6s ease" }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLImageElement).style.transform =
-            "scale(1.04)")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLImageElement).style.transform = "scale(1)")
-        }
+        className="w-full h-full object-cover transition-transform duration-[600ms] ease-in-out group-hover:scale-[1.04]"
       />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(13,26,34,0.7) 0%, transparent 55%)",
-        }}
-      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[rgba(13,26,34,0.7)] to-transparent" />
       <p
-        className="absolute bottom-0 left-0 right-0 p-5"
-        style={{
-          fontFamily: "var(--font-display)",
-          fontSize: "0.82rem",
-          fontStyle: "italic",
-          color: "rgba(237,232,213,0.92)",
-          letterSpacing: "0.02em",
-          lineHeight: 1.3,
-        }}
+        className="absolute bottom-0 left-0 right-0 p-5 italic text-[0.82rem] leading-snug tracking-wide text-[rgba(237,232,213,0.92)]"
+        style={{ fontFamily: "var(--font-display)" }}
       >
         {plate.name}
       </p>
@@ -85,47 +56,42 @@ export function Gallery() {
   return (
     <section
       id="galeria"
-      className="overflow-hidden"
-      style={{
-        background: "var(--color-brand-dark)",
-        paddingBottom: "7rem",
-        position: "relative",
-      }}
+      className="overflow-hidden relative pb-28"
+      style={{ background: "var(--color-brand-dark)" }}
     >
       <img
         src={dunSVG}
         alt=""
         aria-hidden
-        style={{
-          position: "absolute",
-          top: "-20rem",
-          right: "-20rem",
-          width: "700px",
-          opacity: 1,
-          pointerEvents: "none",
-        }}
+        className="absolute -top-80 -right-80 w-[700px] pointer-events-none"
       />
 
-      <div
-        className="max-w-6xl mx-auto px-6 md:px-16"
-        style={{ paddingTop: "7rem", paddingBottom: "3.5rem" }}
-      >
+      <div className="max-w-6xl mx-auto px-6 md:px-16 pt-28 pb-14">
         <motion.h2
           {...rise(0.12)}
+          className="font-light leading-[1.1] tracking-[-0.01em] text-white"
           style={{
             fontFamily: "var(--font-display)",
-            color: "white",
-            fontWeight: 300,
-            lineHeight: 1.1,
             fontSize: "clamp(2.4rem, 4vw, 3.6rem)",
-            letterSpacing: "-0.01em",
           }}
         >
           Feito aqui, do{" "}
-          <em style={{ fontStyle: "italic", color: "var(--color-accent-lt)" }}>
+          <em className="italic" style={{ color: "var(--color-accent-lt)" }}>
             começo ao fim
           </em>
         </motion.h2>
+
+        <motion.p
+          {...rise(0.22)}
+          className="mt-3 font-light uppercase text-[var(--color-gray-300)]"
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "clamp(0.75rem, 1.2vw, 0.9rem)",
+            letterSpacing: "0.18em",
+          }}
+        >
+          Pratos únicos e autorais
+        </motion.p>
       </div>
 
       <motion.div
@@ -133,7 +99,7 @@ export function Gallery() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 1, delay: 0.2 }}
-        style={{ position: "relative" }}
+        className="relative"
       >
         <Marquee speed={40} gradient={false}>
           {PLATES.map((plate, i) => (
