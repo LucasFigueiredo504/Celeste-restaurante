@@ -49,12 +49,13 @@ export function Hero() {
         }}
       />
 
-      {/* ── SUN ORNAMENT ───────────────────────────────── */}
       <img
         src={sun}
         alt=""
         aria-hidden
-        className="absolute -bottom-80 -left-80 w-[800px] pointer-events-none opacity-60"
+        className="absolute pointer-events-none opacity-60
+    -bottom-50 left-1/2 sm:-bottom-60 -translate-x-1/2 w-[500px]
+    md:-bottom-80 md:-left-80 md:translate-x-0 md:w-[800px]"
       />
 
       {/* ── MAIN CONTENT ────────────────────────────────── */}
